@@ -700,8 +700,7 @@
     document.addEventListener("DOMContentLoaded", function () {
       try {
         var STORAGE_KEY = "bhashaiq_state_v19";
-        var ADMIN_PASS = "BhashaIq@10133ma@#";
-        var memStore = {};
+       var memStore = {};
 
         function safeGet(k) {
           try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); }
