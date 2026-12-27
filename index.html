@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>BhashaIQ — Official Language, Spelling, Phrases &amp; Admin A–Z</title>
-  <!-- Minimalist inline SVG BIQ favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,Arial,sans-serif' font-size='22' font-weight='800' fill='%23F5F4F0' letter-spacing='1'%3EBIQ%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
@@ -38,15 +37,18 @@
       min-height: 100vh;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
 
-    button {
-      cursor: pointer;
-      touch-action: manipulation;
+    @keyframes starShine {
+      0%, 100% { filter: brightness(1) drop-shadow(0 0 2px rgba(212,175,55,0.5)); transform: scale(1); }
+      50% { filter: brightness(1.35) drop-shadow(0 0 7px rgba(212,175,55,0.95)); transform: scale(1.12); }
+    }
+    .shiny-star {
+      display: inline-block;
+      color: #C99700;
+      animation: starShine 1.8s ease-in-out infinite;
+      margin-right: 4px;
     }
 
     /* Non-blocking dynamic student watermark & inactive privacy shield */
@@ -70,14 +72,7 @@
       padding: 40px 0;
       pointer-events: none !important;
     }
-    .wm-cell {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-align: center;
-      white-space: nowrap;
-      pointer-events: none !important;
-    }
+    .wm-cell { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-align: center; white-space: nowrap; pointer-events: none !important; }
 
     #privacyShield {
       position: fixed;
@@ -93,21 +88,10 @@
       padding: 24px;
       pointer-events: none !important;
     }
-    #privacyShield.active {
-      display: flex;
-      pointer-events: auto !important;
-    }
+    #privacyShield.active { display: flex; pointer-events: auto !important; }
 
-    /* App Container */
-    .app-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 12px 64px;
-      position: relative;
-      z-index: 10;
-    }
+    .app-wrap { max-width: 980px; margin: 0 auto; padding: 0 12px 64px; position: relative; z-index: 10; }
 
-    /* Header & Utility Bar */
     header.topbar {
       position: sticky;
       top: 0;
@@ -118,50 +102,14 @@
       padding: 12px 0 10px;
       margin-bottom: 14px;
     }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .brand-wordmark {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.6px;
-      color: var(--ink);
-      margin: 0;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .admin-badge {
-      display: none;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.6px;
-    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .brand-wordmark { font-size: 22px; font-weight: 900; letter-spacing: -0.6px; color: var(--ink); margin: 0; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .admin-badge { display: none; background: var(--ink); color: #FFFFFF; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.6px; }
     .admin-badge.show { display: inline-block; }
 
-    .nav-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 10px 0 2px;
-      scrollbar-width: none;
-    }
+    .nav-row { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
     .nav-row::-webkit-scrollbar { display: none; }
     .nav-btn {
       flex: 0 0 auto;
@@ -172,339 +120,93 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      transition: all 0.15s ease;
     }
-    .nav-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
+    .nav-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
-    /* Common Layout Helpers */
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .bundle-panel { background: #0D0D0D; color: #FFFFFF; border-color: #0D0D0D; }
+    .bundle-panel .muted { color: rgba(255,255,255,0.72); }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .between { justify-content: space-between; }
     .muted { color: var(--muted); }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
     .badge.dark { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
     .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: #B7DFC6; }
     .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: #F0D290; }
     .badge.bad { background: var(--bad-bg); color: var(--bad); border-color: #EBB5B5; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; }
     .btn:active { transform: scale(0.98); }
-    .btn.outline {
-      background: var(--card);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    .btn.soft {
-      background: var(--soft);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    .btn.danger {
-      background: var(--bad);
-      border-color: var(--bad);
-      color: #FFFFFF;
-    }
+    .btn.outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+    .btn.soft { background: var(--soft); color: var(--ink); border-color: var(--line); }
+    .btn.danger { background: var(--bad); border-color: var(--bad); color: #FFFFFF; }
     .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .vote-btn.active-yes {
-      background: var(--ok);
-      color: #FFFFFF;
-      border-color: var(--ok);
-    }
-    .vote-btn.active-no {
-      background: var(--bad);
-      color: #FFFFFF;
-      border-color: var(--bad);
-    }
+    .btn.inv { background: #FFFFFF; color: #0D0D0D; border-color: #FFFFFF; }
+    .vote-btn.active-yes { background: var(--ok); color: #FFFFFF; border-color: var(--ok); }
+    .vote-btn.active-no { background: var(--bad); color: #FFFFFF; border-color: var(--bad); }
 
     input[type="text"], input[type="number"], input[type="password"], input[type="url"], select, textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #FFFFFF;
-      color: var(--ink);
+      width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--ink);
     }
-    .field-lbl {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin: 10px 0 4px;
-    }
+    .field-lbl { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; }
 
-    /* Tabs */
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* Comparison Bar */
     .compare-pill { display: none; margin-bottom: 12px; }
     .compare-pill.show { display: inline-flex; }
     .compare-table-wrap { overflow-x: auto; }
-    table.comp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      min-width: 500px;
-    }
-    table.comp-table th, table.comp-table td {
-      border: 1px solid var(--line);
-      padding: 7px 9px;
-      text-align: left;
-    }
-    table.comp-table th {
-      background: var(--soft);
-      font-weight: 800;
-    }
+    table.comp-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 500px; }
+    table.comp-table th, table.comp-table td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+    table.comp-table th { background: var(--soft); font-weight: 800; }
 
-    /* Verification Chips */
     .count-bar { display: flex; flex-wrap: wrap; gap: 6px; }
-    .count-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-    }
+    .count-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); }
 
-    /* Launch Gate Banner */
-    .gate-progress {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      margin: 8px 0;
-    }
-    .gate-fill {
-      height: 100%;
-      background: var(--ink);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+    .gate-progress { height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; margin: 8px 0; }
+    .gate-fill { height: 100%; background: var(--ink); width: 0%; transition: width 0.25s ease; }
 
-    /* Catalog */
-    .section-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 18px 0 10px;
-    }
-    .section-heading h2 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.3px;
-    }
-    .section-heading span {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .pack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .pack-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow);
-    }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 18px 0 10px; }
+    .section-heading h2 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.3px; }
+    .section-heading span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .pack-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-shadow: var(--shadow); }
     .pack-title { font-size: 15px; font-weight: 800; margin: 6px 0 4px; }
     .pack-desc { font-size: 12px; color: var(--muted); margin: 0; }
     .pack-price { font-size: 18px; font-weight: 900; }
 
-    /* Review Prompt Box */
-    .review-prompt {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
+    .review-prompt { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
 
-    /* Quiz View */
-    .quiz-stem {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.45;
-      margin: 10px 0 12px;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+    .quiz-stem { font-size: 16px; font-weight: 800; line-height: 1.45; margin: 10px 0 12px; user-select: none; -webkit-user-select: none; }
     .opt-list { display: flex; flex-direction: column; gap: 9px; }
-    .opt-btn {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      width: 100%;
-      text-align: left;
-      padding: 11px 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #FFFFFF;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .opt-btn { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; font-size: 14px; font-weight: 600; }
     .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
     .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
-    .opt-key {
-      flex: 0 0 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      background: var(--soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .explain-box {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      font-size: 13px;
-    }
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-      gap: 6px;
-      margin-top: 10px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .qnum {
-      padding: 7px 0;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-    }
+    .opt-key { flex: 0 0 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); background: var(--soft); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--ink); }
+    .explain-box { margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); font-size: 13px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
+    .qnum { padding: 7px 0; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center; }
     .qnum.current { border: 2px solid var(--ink); }
     .qnum.correct { background: var(--ok-bg); color: var(--ok); border-color: #B7DFC6; }
     .qnum.wrong { background: var(--bad-bg); color: var(--bad); border-color: #EBB5B5; }
     .qnum.review { background: var(--warn-bg); color: var(--warn); border-color: #F0D290; }
 
-    /* Stat Cards */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .stat-card {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .stat-card { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
     .stat-val { font-size: 20px; font-weight: 900; }
     .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .ql-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; margin-top: 6px; }
 
-    .ql-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    /* Modals */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: rgba(13,13,13,0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
+    .modal-bg { position: fixed; inset: 0; z-index: 500; background: rgba(13,13,13,0.6); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-bg.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
-    }
+    .modal { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
     .modal h3 { margin: 0 0 6px; font-size: 17px; font-weight: 900; }
 
-    /* Toast */
-    #toast {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 950;
-      background: var(--ink);
-      color: #FFFFFF;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: none;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-      max-width: 92vw;
-      text-align: center;
-    }
+    #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 950; background: var(--ink); color: #FFFFFF; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; display: none; box-shadow: 0 4px 16px rgba(0,0,0,0.25); max-width: 92vw; text-align: center; }
     #toast.show { display: block; }
+
+    footer.app-foot { text-align: center; font-size: 11px; color: var(--muted); padding: 16px 0 8px; }
 
     @media (max-width: 520px) {
       .brand-wordmark { font-size: 20px; }
@@ -514,17 +216,13 @@
   </style>
 </head>
 <body>
-  <!-- Non-blocking Dynamic Student Watermark -->
-  <div id="watermarkOverlay" aria-hidden="true">
-    <div class="wm-grid" id="watermarkGrid"></div>
-  </div>
+  <div id="watermarkOverlay" aria-hidden="true"><div class="wm-grid" id="watermarkGrid"></div></div>
 
-  <!-- Privacy Shield (blocks interaction only when active) -->
   <div id="privacyShield">
     <div>
       <h2 style="margin:0 0 8px;">Privacy Shield Active</h2>
       <p style="margin:0 0 16px;opacity:0.85;font-size:13px;">Content is blurred while switching tabs or minimizing to protect BhashaIQ test integrity.</p>
-      <button class="btn" id="resumePrivacyBtn" type="button" style="background:#fff;color:#0D0D0D;border-color:#fff;">Return to Test</button>
+      <button class="btn inv" id="resumePrivacyBtn" type="button">Return to Test</button>
     </div>
   </div>
 
@@ -553,9 +251,9 @@
       </nav>
     </header>
 
-    <!-- TAB 1: HOME / CATALOG -->
+    <!-- HOME / CATALOG -->
     <section id="tab-catalog" class="tab-pane active">
-      <!-- Launch Readiness Gate Banner -->
+      <!-- Launch Gate Banner -->
       <div class="panel" id="launchGatePanel">
         <div class="row between">
           <div>
@@ -567,7 +265,21 @@
         <div class="gate-progress"><div class="gate-fill" id="gateProgressFill"></div></div>
         <div class="row between" style="font-size:12px;">
           <span id="gateMetricsText">0 / 100 Yes votes · 0 No votes · 0 unique visits</span>
-          <span class="muted">Paid packs stay locked for everyone except Admin until gate clears.</span>
+          <span class="muted">Paid sets &amp; marathons stay locked for everyone except Admin until gate clears.</span>
+        </div>
+      </div>
+
+      <!-- All-in-One ₹200 Bundle -->
+      <div class="panel bundle-panel">
+        <div class="row between">
+          <div>
+            <div style="font-size:16px;font-weight:900;"><span class="shiny-star">★</span>All-in-One Access — Full BhashaIQ Catalog</div>
+            <div class="muted" style="font-size:12px;margin-top:2px;">Unlocks every Set &amp; Mega Marathon across all 4 tracks (22,300 unique items) with one payment &amp; code.</div>
+          </div>
+          <div class="row">
+            <span style="font-size:22px;font-weight:900;">₹200</span>
+            <button class="btn inv sm" id="allInOneBtn" type="button">Unlock All-in-One</button>
+          </div>
         </div>
       </div>
 
@@ -581,44 +293,19 @@
         <div class="compare-table-wrap">
           <table class="comp-table">
             <thead>
-              <tr>
-                <th>Feature</th>
-                <th>BhashaIQ (Abhisar Godara)</th>
-                <th>Typical Paid Platforms</th>
-              </tr>
+              <tr><th>Feature</th><th>BhashaIQ (Abhisar Godara)</th><th>Typical Paid Platforms</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Question Deduplication</td>
-                <td><strong>Zero-overlap across catalog (22,300 unique items)</strong></td>
-                <td>Repeated PYQs &amp; recycled mocks</td>
-              </tr>
-              <tr>
-                <td>Spelling Errors Depth</td>
-                <td>IPA + Devanagari Hindi pron. + Hindi meaning + trap note</td>
-                <td>Answer key only, no pronunciation</td>
-              </tr>
-              <tr>
-                <td>Bilingual Phrases &amp; A–Z</td>
-                <td>1,550 EN↔HI phrases + 5,050 interleaved A–Z Admin Vocab</td>
-                <td>Rarely covered systematically</td>
-              </tr>
-              <tr>
-                <td>Offline &amp; Mobile Speed</td>
-                <td>100% single-file offline, instant load on Android Chrome</td>
-                <td>Heavy apps, ads &amp; constant buffering</td>
-              </tr>
-              <tr>
-                <td>Pricing Model</td>
-                <td>One-time micro-packs (₹0–₹249), direct UPI + WhatsApp</td>
-                <td>₹999–₹2,999 recurring subscriptions</td>
-              </tr>
+              <tr><td>Question Deduplication</td><td><strong>Zero-overlap across catalog (22,300 unique items)</strong></td><td>Repeated PYQs &amp; recycled mocks</td></tr>
+              <tr><td>Spelling Errors Depth</td><td>IPA + Devanagari Hindi pron. + Hindi meaning + trap note</td><td>Answer key only, no pronunciation</td></tr>
+              <tr><td>Bilingual Phrases &amp; A–Z</td><td>1,550 EN↔HI phrases + 5,050 interleaved A–Z Admin Vocab</td><td>Rarely covered systematically</td></tr>
+              <tr><td>Offline &amp; Mobile Speed</td><td>100% single-file offline, instant load on Android Chrome</td><td>Heavy apps, ads &amp; constant buffering</td></tr>
+              <tr><td>Pricing Model</td><td>₹10–₹25 individual sets &amp; marathons, or ₹200 All-in-One</td><td>₹999–₹2,999 recurring subscriptions</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Startup Count Verification -->
       <div class="panel" style="padding:12px 14px;">
         <div class="row between" style="margin-bottom:8px;">
           <strong style="font-size:13px;">Startup Count Verification</strong>
@@ -629,28 +316,28 @@
 
       <div class="section-heading">
         <h2>Track 1: Administrative Glossary</h2>
-        <span>7,900 total items (incl. 50 Free Trial) · Rajbhasha / CSTT</span>
+        <span>7,850 total items (incl. 50 Free Trial) · Rajbhasha / CSTT</span>
       </div>
       <div id="glossaryGrid" class="pack-grid"></div>
       <div id="glossaryReviews" class="panel" style="margin-top:12px;"></div>
 
       <div class="section-heading">
         <h2>Track 2: Spelling Errors</h2>
-        <span>7,900 total items (incl. 50 Free Trial) · IPA + Hindi pronunciation &amp; meaning</span>
+        <span>7,850 total items (incl. 50 Free Trial) · IPA + Hindi pronunciation &amp; meaning</span>
       </div>
       <div id="spellingGrid" class="pack-grid"></div>
       <div id="spellingReviews" class="panel" style="margin-top:12px;"></div>
 
       <div class="section-heading">
         <h2>Track 3: Phrases &amp; Expressions (वाक्यांश और अभिव्यक्तियाँ)</h2>
-        <span>1,550 total items (incl. 50 Free Trial) · खंड-2 · Part 1 (500) &amp; Part 2 (1,000)</span>
+        <span>1,550 total items (incl. 50 Free Trial) · खंड-2 · Set 1 (500) &amp; Set 2 (1,000)</span>
       </div>
       <div id="phrasesGrid" class="pack-grid"></div>
       <div id="phrasesReviews" class="panel" style="margin-top:12px;"></div>
 
       <div class="section-heading">
         <h2>Track 4: Administrative Vocabulary (A–Z Mixed · प्रशासनिक शब्दावली)</h2>
-        <span>5,050 total items (incl. 50 Free Trial) · EN &amp; HI meanings · ₹199</span>
+        <span>5,050 total items (incl. 50 Free Trial) · EN &amp; HI meanings · ★ Mega Marathon ₹25</span>
       </div>
       <div id="adminAzGrid" class="pack-grid"></div>
       <div id="adminAzReviews" class="panel" style="margin-top:12px;"></div>
@@ -679,7 +366,6 @@
         <div class="quiz-stem" id="quizStem"></div>
         <div class="opt-list" id="quizOptions"></div>
         <div id="quizExplain" class="explain-box" style="display:none;"></div>
-
         <div class="row between" style="margin-top:14px;">
           <div class="row">
             <button class="btn outline sm" id="bookmarkBtn" type="button">☆ Bookmark</button>
@@ -690,7 +376,6 @@
             <button class="btn sm" id="nextQBtn" type="button">Next →</button>
           </div>
         </div>
-
         <details style="margin-top:12px;">
           <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);">Report an issue or ask a query about this question</summary>
           <div class="row" style="margin-top:8px;">
@@ -699,7 +384,6 @@
           </div>
         </details>
       </div>
-
       <div class="panel">
         <div class="row between">
           <strong style="font-size:13px;">Question Navigator</strong>
@@ -722,7 +406,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: PERFORMANCE -->
+    <!-- PERFORMANCE -->
     <section id="tab-performance" class="tab-pane">
       <div class="panel">
         <div class="row between" style="margin-bottom:10px;">
@@ -744,7 +428,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: VAULT -->
+    <!-- VAULT -->
     <section id="tab-vault" class="tab-pane">
       <div class="panel">
         <h2 style="margin:0 0 8px;font-size:17px;">Bookmark Vault</h2>
@@ -752,7 +436,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: LEADERBOARD -->
+    <!-- LEADERBOARD -->
     <section id="tab-leaderboard" class="tab-pane">
       <div class="panel">
         <h2 style="margin:0 0 8px;font-size:17px;">Aspirant Leaderboard</h2>
@@ -761,7 +445,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: MY PAYMENTS -->
+    <!-- MY PAYMENTS -->
     <section id="tab-payments" class="tab-pane">
       <div class="panel">
         <h2 style="margin:0 0 8px;font-size:17px;">My Payments &amp; Verification</h2>
@@ -769,11 +453,11 @@
       </div>
     </section>
 
-    <!-- TAB 6: DESK -->
+    <!-- DESK -->
     <section id="tab-desk" class="tab-pane">
       <div class="panel">
         <h2 style="margin:0 0 6px;font-size:17px;">Suggestion &amp; Query Desk</h2>
-        <p class="muted" style="font-size:12px;margin:0 0 10px;">Send suggestions, typo reports, or exam-prep feedback to Abhisar Godara.</p>
+        <p class="muted" style="font-size:12px;margin:0 0 10px;">Send suggestions, typo reports, or exam-prep feedback to Abhisar Godara (@bhashaiq_abhisargodara on Telegram).</p>
         <textarea id="deskInput" rows="3" placeholder="Write your suggestion or query..."></textarea>
         <div class="row" style="margin-top:8px;">
           <button class="btn sm" id="deskSubmitBtn" type="button">Submit Note</button>
@@ -782,7 +466,7 @@
       </div>
     </section>
 
-    <!-- TAB 7: SHARE -->
+    <!-- SHARE -->
     <section id="tab-share" class="tab-pane">
       <div class="panel">
         <h2 style="margin:0 0 6px;font-size:17px;">Share BhashaIQ</h2>
@@ -793,13 +477,15 @@
           <button class="btn sm" id="copyShareBtn" type="button">Copy Link</button>
         </div>
         <div class="row" style="margin-top:10px;">
-          <a class="btn outline sm" id="whatsappShareLink" target="_blank" rel="noopener" style="text-decoration:none;">Share on WhatsApp</a>
+          <a class="btn outline sm" id="telegramShareLink" target="_blank" rel="noopener">Share on Telegram</a>
         </div>
       </div>
     </section>
+
+    <footer class="app-foot">BhashaIQ by Abhisar Godara · Build v19 (2026-12-27) · Telegram: @bhashaiq_abhisargodara</footer>
   </div>
 
-  <!-- GUEST USERNAME & PASSWORD MODAL -->
+  <!-- GUEST MODAL -->
   <div class="modal-bg" id="guestModal">
     <div class="modal">
       <div class="row between">
@@ -863,12 +549,12 @@
       <p class="muted" id="unlockPackPrice" style="font-size:13px;margin:2px 0 10px;"></p>
 
       <div id="unlockGateNotice" class="review-prompt" style="display:none;">
-        <strong>Launch Gate Active:</strong> Paid packs stay locked for all public users until at least 100 unique students vote <strong>Yes</strong> with minimal <strong>No</strong> responses. Admin (<code>1999</code>) can unlock anytime.
+        <strong>Launch Gate Active:</strong> Paid sets &amp; marathons stay locked for public users until 100 unique students vote <strong>Yes</strong> with minimal <strong>No</strong> responses. Admin can unlock anytime.
       </div>
 
       <div class="row" style="background:var(--soft);padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:10px;">
-        <div style="flex:0 0 88px;height:88px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;">
-          <svg width="72" height="72" viewBox="0 0 24 24" fill="#0D0D0D" aria-label="UPI QR Code">
+        <div style="flex:0 0 92px;height:92px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <svg width="76" height="76" viewBox="0 0 24 24" fill="#0D0D0D" aria-label="UPI QR Code Placeholder">
             <rect x="1" y="1" width="7" height="7" rx="1"/><rect x="2.5" y="2.5" width="4" height="4" fill="#fff"/><rect x="3.5" y="3.5" width="2" height="2"/>
             <rect x="16" y="1" width="7" height="7" rx="1"/><rect x="17.5" y="2.5" width="4" height="4" fill="#fff"/><rect x="18.5" y="3.5" width="2" height="2"/>
             <rect x="1" y="16" width="7" height="7" rx="1"/><rect x="2.5" y="17.5" width="4" height="4" fill="#fff"/><rect x="3.5" y="18.5" width="2" height="2"/>
@@ -879,9 +565,12 @@
           </svg>
         </div>
         <div style="flex:1;min-width:160px;">
-          <div style="font-size:11px;font-weight:700;color:var(--muted);">UPI ID</div>
-          <div id="upiIdDisplay" style="font-size:14px;font-weight:900;word-break:break-all;">abhisargodara@upi</div>
-          <button class="btn outline sm" id="copyUpiBtn" type="button" style="margin-top:6px;">Copy UPI ID</button>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);">UPI ID (SBI)</div>
+          <div id="upiIdDisplay" style="font-size:14px;font-weight:900;word-break:break-all;">abhisargodara8-1@oksbi</div>
+          <div class="row" style="margin-top:6px;">
+            <button class="btn outline sm" id="copyUpiBtn" type="button">Copy UPI</button>
+            <a class="btn sm" id="upiPayLink" href="#">Pay via UPI App</a>
+          </div>
         </div>
       </div>
 
@@ -891,20 +580,21 @@
         <button class="btn outline sm" id="pasteUtrBtn" type="button">Paste</button>
       </div>
       <div class="row" style="margin-top:8px;">
-        <button class="btn sm" id="sendUtrWaBtn" type="button" style="width:100%;">Send UTR on WhatsApp</button>
+        <button class="btn outline sm" id="copyUtrSummaryBtn" type="button" style="flex:1;">Copy UTR Summary</button>
+        <button class="btn sm" id="sendUtrTgBtn" type="button" style="flex:1;">Send UTR on Telegram</button>
       </div>
 
       <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;" />
 
       <label class="field-lbl" for="unlockCodeInput">Already have an Unlock Code?</label>
       <div class="row">
-        <input type="text" id="unlockCodeInput" placeholder="e.g., DAY1PRO / PHRASE500 / VOCAB5000" style="flex:1;text-transform:uppercase;" />
+        <input type="text" id="unlockCodeInput" placeholder="e.g., SET1G / ALLINONE200" style="flex:1;text-transform:uppercase;" />
         <button class="btn" id="applyCodeBtn" type="button">Unlock</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN PANEL MODAL (PIN: 1999) -->
+  <!-- ADMIN PANEL MODAL -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
       <div class="row between">
@@ -912,9 +602,9 @@
         <button class="btn soft sm" data-close="adminModal" type="button">✕</button>
       </div>
       <div id="adminLockView">
-        <label class="field-lbl" for="adminPinInput">Enter Admin PIN</label>
+        <label class="field-lbl" for="adminPinInput">Enter Admin Password</label>
         <div class="row">
-          <input type="password" id="adminPinInput" inputmode="numeric" placeholder="PIN" style="flex:1;" />
+          <input type="password" id="adminPinInput" placeholder="Admin Password" style="flex:1;" />
           <button class="btn sm" id="adminUnlockBtn" type="button">Login</button>
         </div>
       </div>
@@ -922,7 +612,7 @@
         <div class="row between" style="background:var(--soft);padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;">
           <div>
             <strong style="font-size:13px;">Admin All-Access Mode</strong>
-            <div class="muted" style="font-size:11px;">Unlocks all paid packs for Admin only</div>
+            <div class="muted" style="font-size:11px;">Unlocks all paid sets &amp; marathons for Admin only</div>
           </div>
           <input type="checkbox" id="adminAllAccessToggle" style="width:20px;height:20px;" />
         </div>
@@ -936,24 +626,18 @@
         </div>
 
         <div class="row" style="gap:8px;">
-          <div style="flex:1;">
-            <label class="field-lbl" for="cfgMinYes">Required Yes Votes</label>
-            <input type="number" id="cfgMinYes" min="1" value="100" />
-          </div>
-          <div style="flex:1;">
-            <label class="field-lbl" for="cfgMaxNo">Max Allowed No Votes</label>
-            <input type="number" id="cfgMaxNo" min="0" value="5" />
-          </div>
+          <div style="flex:1;"><label class="field-lbl" for="cfgMinYes">Required Yes Votes</label><input type="number" id="cfgMinYes" min="1" value="100" /></div>
+          <div style="flex:1;"><label class="field-lbl" for="cfgMaxNo">Max Allowed No Votes</label><input type="number" id="cfgMaxNo" min="0" value="5" /></div>
         </div>
 
         <label class="field-lbl" for="cfgUpi">UPI ID</label>
         <input type="text" id="cfgUpi" />
 
-        <label class="field-lbl" for="cfgWa">Admin WhatsApp Business Number (with 91)</label>
-        <input type="text" id="cfgWa" inputmode="numeric" />
+        <label class="field-lbl" for="cfgTg">Telegram Username (without @)</label>
+        <input type="text" id="cfgTg" />
 
         <label class="field-lbl" for="cfgUrl">Public Website URL</label>
-        <input type="url" id="cfgUrl" placeholder="https://godaraabhisar-arch.github.io/BhashaIQ-/" />
+        <input type="url" id="cfgUrl" />
 
         <div class="row" style="margin-top:10px;">
           <button class="btn sm" id="saveAdminCfgBtn" type="button">Save Settings</button>
@@ -971,7 +655,7 @@
     </div>
   </div>
 
-  <!-- RESET PERFORMANCE & REATTEMPT MODAL -->
+  <!-- RESET PERFORMANCE MODAL -->
   <div class="modal-bg" id="resetModal">
     <div class="modal">
       <div class="row between">
@@ -999,9 +683,9 @@
         <p><strong>BhashaIQ</strong> is an offline educational practice platform created by <strong>Abhisar Godara (SSC CHT Aspirant)</strong> for SSC CHT, Rajbhasha, and translator exam preparation.</p>
         <ul style="padding-left:18px;margin:8px 0;">
           <li>All packs are stored locally in this single file and run offline.</li>
-          <li>Free trial packs (50 items each) stay accessible during beta validation; paid packs remain gated until the 100-Yes launch threshold (unless overridden by Admin).</li>
-          <li>One-time micro-pack purchases are verified via 12-digit UPI UTR submitted on WhatsApp.</li>
-          <li>Do not redistribute, scrape, or capture screenshots of paid test content.</li>
+          <li>Free trial packs (50 items each) stay accessible during beta validation; paid sets &amp; marathons remain gated until the 100-Yes launch threshold (unless overridden by Admin).</li>
+          <li>One-time purchases are verified via 12-digit UPI UTR sent to <strong>@bhashaiq_abhisargodara</strong> on Telegram.</li>
+          <li>Do not redistribute or scrape paid test content.</li>
         </ul>
       </div>
       <div class="row" style="margin-top:12px;justify-content:flex-end;">
@@ -1015,20 +699,16 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       try {
-        var STORAGE_KEY = "bhashaiq_state_v18";
+        var STORAGE_KEY = "bhashaiq_state_v19";
+        var ADMIN_PASS = "BhashaIq@10133ma@#";
         var memStore = {};
 
         function safeGet(k) {
-          try {
-            return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null);
-          } catch (e) {
-            return memStore[k] || null;
-          }
+          try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); }
+          catch (e) { return memStore[k] || null; }
         }
         function safeSet(k, v) {
-          try {
-            if (window.localStorage) window.localStorage.setItem(k, v);
-          } catch (e) {}
+          try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
           memStore[k] = v;
         }
 
@@ -1038,19 +718,14 @@
             guestUsers: {},
             currentGuest: null,
             visitorLog: [],
-            unlocked: {
-              trial_glossary: true,
-              trial_spelling: true,
-              trial_phrases: true,
-              trial_admin_az: true
-            },
+            unlocked: { trial_glossary: true, trial_spelling: true, trial_phrases: true, trial_admin_az: true },
             adminAllAccess: false,
             gateOverride: false,
             soundOn: true,
             hideCompare: false,
             cfg: {
-              upi: "abhisargodara@upi",
-              wa: "919999999999",
+              upi: "abhisargodara8-1@oksbi",
+              tg: "bhashaiq_abhisargodara",
               url: "https://godaraabhisar-arch.github.io/BhashaIQ-/",
               minYes: 100,
               maxNo: 5
@@ -1072,19 +747,12 @@
               reviews: Object.assign(def.reviews, parsed.reviews || {}),
               visitorLog: Array.isArray(parsed.visitorLog) ? parsed.visitorLog : []
             });
-          } catch (e) {
-            return def;
-          }
+          } catch (e) { return def; }
         }
 
         var STATE = loadState();
-        function saveState() {
-          try { safeSet(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
-        }
-
-        function currentActorName() {
-          return STATE.currentGuest ? ("@" + STATE.currentGuest) : ("Guest-" + STATE.deviceId);
-        }
+        function saveState() { try { safeSet(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {} }
+        function currentActorName() { return STATE.currentGuest ? ("@" + STATE.currentGuest) : ("Guest-" + STATE.deviceId); }
 
         function recordVisit(actor) {
           var key = actor || currentActorName();
@@ -1093,25 +761,15 @@
             existing.visits = (existing.visits || 1) + 1;
             existing.lastSeen = new Date().toLocaleString();
           } else {
-            STATE.visitorLog.unshift({
-              user: key,
-              deviceId: STATE.deviceId,
-              visits: 1,
-              vote: null,
-              lastTrack: "catalog",
-              suggestion: "",
-              lastSeen: new Date().toLocaleString()
-            });
+            STATE.visitorLog.unshift({ user: key, deviceId: STATE.deviceId, visits: 1, vote: null, lastTrack: "catalog", suggestion: "", lastSeen: new Date().toLocaleString() });
           }
           saveState();
         }
         recordVisit(currentActorName());
 
         function getVoteCounts() {
-          var yes = 0;
-          var no = 0;
-          var tracks = ["glossary", "spelling", "phrases", "admin_az"];
-          tracks.forEach(function (tr) {
+          var yes = 0, no = 0;
+          ["glossary", "spelling", "phrases", "admin_az"].forEach(function (tr) {
             (STATE.reviews[tr] || []).forEach(function (r) {
               if (r.vote === "yes") yes++;
               else if (r.vote === "no") no++;
@@ -1148,93 +806,54 @@
           var str = String(text || "");
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(str).then(function () {
-                if (successMsg) toast(successMsg);
-              }).catch(function () { fallbackCopy(str, successMsg); });
+              navigator.clipboard.writeText(str).then(function () { if (successMsg) toast(successMsg); }).catch(function () { fallbackCopy(str, successMsg); });
               return;
             }
           } catch (e) {}
           fallbackCopy(str, successMsg);
         }
-
         function fallbackCopy(str, successMsg) {
           try {
             var ta = document.createElement("textarea");
-            ta.value = str;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
+            ta.value = str; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
             if (successMsg) toast(successMsg);
-          } catch (e) {
-            toast("Copy unavailable on this browser.");
-          }
+          } catch (e) { toast("Copy unavailable on this browser."); }
         }
 
-        /* Watermark & Privacy Shield */
         function buildWatermark() {
           var grid = document.getElementById("watermarkGrid");
           if (!grid) return;
-          var html = "";
-          var label = "BhashaIQ · " + currentActorName();
-          for (var i = 0; i < 24; i++) {
-            html += '<div class="wm-cell">' + escapeHtml(label) + "</div>";
-          }
+          var html = "", label = "BhashaIQ · " + currentActorName();
+          for (var i = 0; i < 24; i++) html += '<div class="wm-cell">' + escapeHtml(label) + "</div>";
           grid.innerHTML = html;
         }
         buildWatermark();
-
-        function toggleWatermark(on) {
-          var wm = document.getElementById("watermarkOverlay");
-          if (wm) wm.classList.toggle("active", !!on);
-        }
+        function toggleWatermark(on) { var wm = document.getElementById("watermarkOverlay"); if (wm) wm.classList.toggle("active", !!on); }
 
         document.addEventListener("visibilitychange", function () {
           var quizEl = document.getElementById("tab-quiz");
-          var quizActive = quizEl && quizEl.classList.contains("active");
-          if (document.hidden && quizActive) {
-            var ps = document.getElementById("privacyShield");
-            if (ps) ps.classList.add("active");
+          if (document.hidden && quizEl && quizEl.classList.contains("active")) {
+            document.getElementById("privacyShield").classList.add("active");
           }
-          if (!document.hidden) {
-            var um = document.getElementById("unlockModal");
-            if (um && um.classList.contains("open")) tryAutoFillUtr();
-          }
+          if (!document.hidden && document.getElementById("unlockModal").classList.contains("open")) tryAutoFillUtr();
         });
-        document.getElementById("resumePrivacyBtn").addEventListener("click", function () {
-          var ps = document.getElementById("privacyShield");
-          if (ps) ps.classList.remove("active");
-        });
-
+        document.getElementById("resumePrivacyBtn").addEventListener("click", function () { document.getElementById("privacyShield").classList.remove("active"); });
         document.addEventListener("copy", function (e) {
           var quizEl = document.getElementById("tab-quiz");
-          if (quizEl && quizEl.classList.contains("active")) {
-            e.preventDefault();
-            toast("Copying test content is disabled.");
-          }
+          if (quizEl && quizEl.classList.contains("active")) { e.preventDefault(); toast("Copying test content is disabled."); }
         });
 
-        /* Hardened Web Audio & Speech Synthesis */
-        var audioCtx = null;
-        var cachedVoices = [];
-
+        var audioCtx = null, cachedVoices = [];
         function getAudioCtx() {
           try {
             var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return null;
             if (!audioCtx) audioCtx = new AC();
-            if (audioCtx.state === "suspended") {
-              audioCtx.resume().catch(function () {});
-            }
+            if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
             return audioCtx;
-          } catch (e) {
-            return null;
-          }
+          } catch (e) { return null; }
         }
-
         function refreshVoices() {
           try {
             if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
@@ -1244,312 +863,168 @@
           } catch (e) {}
         }
         refreshVoices();
-        try {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.onvoiceschanged = refreshVoices;
-          }
-        } catch (e) {}
-
+        try { if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
         function pickVoice(lang) {
           refreshVoices();
           if (!cachedVoices.length) return null;
-          var prefs = String(lang || "en-IN").toLowerCase().indexOf("hi") === 0
-            ? ["hi-in", "hi"]
-            : ["en-in", "en-gb", "en-us", "en"];
+          var prefs = String(lang || "en-IN").toLowerCase().indexOf("hi") === 0 ? ["hi-in", "hi"] : ["en-in", "en-gb", "en-us", "en"];
           for (var i = 0; i < prefs.length; i++) {
-            var p = prefs[i];
             for (var j = 0; j < cachedVoices.length; j++) {
               var vl = String(cachedVoices[j].lang || "").toLowerCase();
-              if (vl === p || vl.indexOf(p) === 0) return cachedVoices[j];
+              if (vl === prefs[i] || vl.indexOf(prefs[i]) === 0) return cachedVoices[j];
             }
           }
           return null;
         }
-
         function cleanSpeakText(text) {
-          return String(text || "")
-            .replace(/\/[^/]+\//g, " ")
-            .replace(/["'`“”‘’_*#~<>[\]{}|\\]/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
+          return String(text || "").replace(/\/[^/]+\//g, " ").replace(/["'`“”‘’_*#~<>[\]{}|\\]/g, " ").replace(/\s+/g, " ").trim();
         }
-
         function playChime(ok) {
           if (!STATE.soundOn) return;
           try {
-            var ctx = getAudioCtx();
-            if (!ctx) return;
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
+            var ctx = getAudioCtx(); if (!ctx) return;
+            var osc = ctx.createOscillator(), gain = ctx.createGain();
             osc.type = ok ? "sine" : "triangle";
             osc.frequency.setValueAtTime(ok ? 660 : 240, ctx.currentTime);
             osc.frequency.exponentialRampToValueAtTime(ok ? 880 : 180, ctx.currentTime + 0.14);
             gain.gain.setValueAtTime(0.08, ctx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.19);
+            osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.19);
           } catch (e) {}
         }
-
-        function speakText(text, lang, silentIfUnsupported) {
+        function speakText(text, lang, silent) {
           try {
-            if (!("speechSynthesis" in window)) {
-              if (!silentIfUnsupported) toast("Speech playback is not supported on this device.");
-              return;
-            }
-            var cleaned = cleanSpeakText(text);
-            if (!cleaned) return;
+            if (!("speechSynthesis" in window)) { if (!silent) toast("Speech playback is not supported on this device."); return; }
+            var cleaned = cleanSpeakText(text); if (!cleaned) return;
             window.speechSynthesis.cancel();
             var u = new SpeechSynthesisUtterance(cleaned);
             u.lang = lang || "en-IN";
-            var v = pickVoice(u.lang);
-            if (v) u.voice = v;
+            var v = pickVoice(u.lang); if (v) u.voice = v;
             u.rate = u.lang.indexOf("hi") === 0 ? 0.92 : 0.95;
             u.onerror = function () {};
             window.speechSynthesis.speak(u);
-          } catch (e) {
-            if (!silentIfUnsupported) toast("Audio playback unavailable right now.");
-          }
+          } catch (e) { if (!silent) toast("Audio playback unavailable right now."); }
         }
 
-        /* Section Definitions */
-        var GLOSSARY_SECTIONS = [
-          "Parliamentary & Legislative Terms",
-          "Office Procedure & Noting",
-          "Financial & Budgetary Terms",
-          "Legal & Constitutional Terms",
-          "Service Rules & Establishment",
-          "Committees & Governance"
-        ];
+        var GLOSSARY_SECTIONS = ["Parliamentary & Legislative Terms", "Office Procedure & Noting", "Financial & Budgetary Terms", "Legal & Constitutional Terms", "Service Rules & Establishment", "Committees & Governance"];
+        var SPELLING_SECTIONS = ["Double-Consonant Traps", "Silent Letters & Vowel Pairs", "Suffixes (-ence/-ance, -ible/-able)", "Administrative & Legal Vocabulary", "Foreign-Origin Loanwords", "High-Frequency Exam Traps"];
+        var PHRASE_SECTIONS = ["Administrative & Official Phrases", "Parliamentary & Legal Expressions", "Formal Correspondence & Drafting Phrases", "Idiomatic & Contextual Expressions"];
+        var ADMIN_AZ_SECTIONS = ["Core Governance & Procedure", "Financial & Budgetary Terms", "Legal & Judicial Terms", "Service Rules & Establishment"];
 
-        var SPELLING_SECTIONS = [
-          "Double-Consonant Traps",
-          "Silent Letters & Vowel Pairs",
-          "Suffixes (-ence/-ance, -ible/-able)",
-          "Administrative & Legal Vocabulary",
-          "Foreign-Origin Loanwords",
-          "High-Frequency Exam Traps"
-        ];
-
-        var PHRASE_SECTIONS = [
-          "Administrative & Official Phrases",
-          "Parliamentary & Legal Expressions",
-          "Formal Correspondence & Drafting Phrases",
-          "Idiomatic & Contextual Expressions"
-        ];
-
-        var ADMIN_AZ_SECTIONS = [
-          "Core Governance & Procedure",
-          "Financial & Budgetary Terms",
-          "Legal & Judicial Terms",
-          "Service Rules & Establishment"
-        ];
-
-        /* 15-Pack Catalog (22,300 Total Unique Items incl. 4 Free Trials) */
+        /* 15-Pack Catalog — Sets (no Days) + ★ Mega Marathons + New Pricing */
         var PACKS = [
           { id: "trial_glossary", track: "glossary", title: "Free Trial — Administrative Glossary", short: "G-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter Rajbhasha/CSTT terms." },
-          { id: "day1_glossary", track: "glossary", title: "Day 1 Pack — Administrative Glossary", short: "G-Day1", price: 39, target: 500, diff: "Easy / Moderate / Hard", code: "DAY1PRO", desc: "500 unique official drafting & Rajbhasha terms." },
-          { id: "day2_glossary", track: "glossary", title: "Day 2 Pack — Administrative Glossary", short: "G-Day2", price: 69, target: 800, diff: "Moderate – Hard", code: "DAY2PRO", desc: "800 zero-overlap administrative & legislative terms." },
-          { id: "week1_glossary", track: "glossary", title: "Weekly Mega Test #1 — Glossary", short: "G-Week1", price: 99, target: 1500, diff: "Moderate – Hard", code: "WEEK1PRO", desc: "1,500 terms across 6 domain-matched sections." },
-          { id: "mega2_glossary", track: "glossary", title: "Mega Marathon 2 — Glossary", short: "G-Mega2", price: 199, target: 5000, diff: "Moderate – Hard", code: "MEGA2PRO", desc: "5,000 fresh zero-overlap Rajbhasha/CSTT terms." },
+          { id: "set1_glossary", track: "glossary", title: "Set 1 — Administrative Glossary", short: "G-Set1", price: 10, target: 500, diff: "Easy / Moderate / Hard", code: "SET1G", desc: "500 unique official drafting & Rajbhasha terms." },
+          { id: "set2_glossary", track: "glossary", title: "Set 2 — Administrative Glossary", short: "G-Set2", price: 15, target: 800, diff: "Moderate – Hard", code: "SET2G", desc: "800 zero-overlap administrative & legislative terms." },
+          { id: "set3_glossary", track: "glossary", title: "Set 3 — Administrative Glossary", short: "G-Set3", price: 20, target: 1500, diff: "Moderate – Hard", code: "SET3G", desc: "1,500 terms across 6 domain-matched sections." },
+          { id: "mega_glossary", track: "glossary", isMega: true, title: "Mega Marathon — Glossary", short: "G-Mega", price: 25, target: 5000, diff: "Moderate – Hard", code: "MEGAG", desc: "5,000 fresh zero-overlap Rajbhasha/CSTT terms." },
 
           { id: "trial_spelling", track: "spelling", title: "Free Trial — Spelling Errors", short: "S-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 spelling errors with IPA, Hindi pron. & meaning." },
-          { id: "day1_spelling", track: "spelling", title: "Day 1 Pack — Spelling Errors", short: "S-Day1", price: 70, target: 500, diff: "Easy / Moderate / Hard", code: "GDAY1PRO", desc: "500 exam-oriented spelling questions with trap notes." },
-          { id: "day2_spelling", track: "spelling", title: "Day 2 Pack — Spelling Errors", short: "S-Day2", price: 120, target: 800, diff: "Moderate – Hard", code: "GDAY2PRO", desc: "800 high-difficulty spelling traps with pronunciation." },
-          { id: "week1_spelling", track: "spelling", title: "Weekly Mega Test #1 — Spelling", short: "S-Week1", price: 149, target: 1500, diff: "Moderate – Hard", code: "GWEEK1PRO", desc: "1,500 spelling errors across 6 orthography sections." },
-          { id: "mega2_spelling", track: "spelling", title: "Mega Marathon 2 — Spelling", short: "S-Mega2", price: 249, target: 5000, diff: "Moderate – Hard", code: "SMEGA2PRO", desc: "5,000 fresh spelling traps with full Hindi meaning." },
+          { id: "set1_spelling", track: "spelling", title: "Set 1 — Spelling Errors", short: "S-Set1", price: 10, target: 500, diff: "Easy / Moderate / Hard", code: "SET1S", desc: "500 exam-oriented spelling questions with trap notes." },
+          { id: "set2_spelling", track: "spelling", title: "Set 2 — Spelling Errors", short: "S-Set2", price: 15, target: 800, diff: "Moderate – Hard", code: "SET2S", desc: "800 high-difficulty spelling traps with pronunciation." },
+          { id: "set3_spelling", track: "spelling", title: "Set 3 — Spelling Errors", short: "S-Set3", price: 20, target: 1500, diff: "Moderate – Hard", code: "SET3S", desc: "1,500 spelling errors across 6 orthography sections." },
+          { id: "mega_spelling", track: "spelling", isMega: true, title: "Mega Marathon — Spelling", short: "S-Mega", price: 25, target: 5000, diff: "Moderate – Hard", code: "MEGAS", desc: "5,000 fresh spelling traps with full Hindi meaning." },
 
-          { id: "trial_phrases", track: "phrases", title: "Free Trial — Phrases & Expressions", short: "Phr-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter bilingual EN↔HI phrases & expressions." },
-          { id: "phrases_500", track: "phrases", title: "Phrases & Expressions — Part 1 (500)", short: "Phr-500", price: 59, target: 500, diff: "Easy / Moderate / Difficult", code: "PHRASE500", desc: "500 bilingual EN↔HI phrases across 4 rotating formats." },
-          { id: "phrases_1000", track: "phrases", title: "Phrases & Expressions — Part 2 (1,000)", short: "Phr-1000", price: 69, target: 1000, diff: "Easy / Moderate / Difficult", code: "PHRASE1000", desc: "1,000 fresh bilingual phrases & idioms (zero tags)." },
+          { id: "trial_phrases", track: "phrases", title: "Free Trial — Phrases & Expressions", short: "P-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter bilingual EN↔HI phrases & expressions." },
+          { id: "set1_phrases", track: "phrases", title: "Set 1 — Phrases & Expressions", short: "P-Set1", price: 10, target: 500, diff: "Easy / Moderate / Difficult", code: "SET1P", desc: "500 bilingual EN↔HI phrases across 4 rotating formats." },
+          { id: "set2_phrases", track: "phrases", title: "Set 2 — Phrases & Expressions", short: "P-Set2", price: 20, target: 1000, diff: "Easy / Moderate / Difficult", code: "SET2P", desc: "1,000 fresh bilingual phrases & idioms (zero tags)." },
 
-          { id: "trial_admin_az", track: "admin_az", title: "Free Trial — Admin Vocab A–Z", short: "Vocab-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter A–Z administrative terms with EN & HI meanings." },
-          { id: "admin_vocab_5000", track: "admin_az", title: "Administrative Vocabulary — A to Z (5,000 Mixed)", short: "Vocab-5000", price: 199, target: 5000, diff: "Mixed (Easy / Moderate / Difficult)", code: "VOCAB5000", desc: "5,000 interleaved A–Z official terms with EN & HI meanings." }
+          { id: "trial_admin_az", track: "admin_az", title: "Free Trial — Admin Vocab A–Z", short: "V-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter A–Z administrative terms with EN & HI meanings." },
+          { id: "mega_admin_az", track: "admin_az", isMega: true, title: "Mega Marathon — Admin Vocab A–Z", short: "V-Mega", price: 25, target: 5000, diff: "Mixed (Easy / Moderate / Difficult)", code: "MEGAV", desc: "5,000 interleaved A–Z official terms with EN & HI meanings." }
         ];
 
+        var ALL_IN_ONE_PACK = { id: "all_in_one", title: "All-in-One Access (Full Catalog)", short: "ALL-IN-ONE", price: 200, code: "ALLINONE200" };
+
         function getPack(id) {
-          for (var i = 0; i < PACKS.length; i++) {
-            if (PACKS[i].id === id) return PACKS[i];
-          }
+          if (id === "all_in_one") return ALL_IN_ONE_PACK;
+          for (var i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i];
           return null;
         }
         function isUnlocked(id) {
           var p = getPack(id);
           if (!p) return false;
           if (p.price === 0) return true;
-          return !!STATE.adminAllAccess || !!STATE.unlocked[id];
+          return !!STATE.adminAllAccess || !!STATE.unlocked.all_in_one || !!STATE.unlocked[id];
         }
 
-        /* Global Banks & Deduplication Guards */
-        var BANKS = {};
-        var globalUsed = new Set();
+        var BANKS = {}, globalUsed = new Set();
 
         function pickHardDistractors(correct, pool, count) {
-          var targetLen = String(correct || "").length;
-          var seen = new Set([correct]);
-          var candidates = [];
+          var targetLen = String(correct || "").length, seen = new Set([correct]), candidates = [];
           for (var i = 0; i < pool.length; i++) {
             var item = String(pool[i] || "").trim();
             if (!item || seen.has(item)) continue;
             seen.add(item);
             var diff = Math.abs(item.length - targetLen);
-            var ratio = targetLen > 0 ? diff / targetLen : diff;
-            candidates.push({ text: item, diff: diff, ratio: ratio });
+            candidates.push({ text: item, diff: diff, ratio: targetLen > 0 ? diff / targetLen : diff });
           }
           candidates.sort(function (a, b) {
-            var aIn = a.ratio <= 0.2 ? 0 : 1;
-            var bIn = b.ratio <= 0.2 ? 0 : 1;
-            if (aIn !== bIn) return aIn - bIn;
-            return a.diff - b.diff;
+            var aIn = a.ratio <= 0.2 ? 0 : 1, bIn = b.ratio <= 0.2 ? 0 : 1;
+            return aIn !== bIn ? aIn - bIn : a.diff - b.diff;
           });
           var out = [];
-          for (var k = 0; k < candidates.length && out.length < count; k++) {
-            out.push(candidates[k].text);
-          }
+          for (var k = 0; k < candidates.length && out.length < count; k++) out.push(candidates[k].text);
           return out;
         }
-
         function makeOptSet(correct, distractors, seedNum) {
           var cleanCorrect = String(correct || "").trim();
           var picked = pickHardDistractors(cleanCorrect, distractors || [], 3);
           var set = new Set([cleanCorrect]);
-          for (var i = 0; i < picked.length && set.size < 4; i++) {
-            set.add(picked[i]);
-          }
-          var pad = ["अन्य समकक्ष शब्द", "संबंधित पर्याय", "वैकल्पिक पद", "निर्धारित मानदंड"];
-          var pi = 0;
-          while (set.size < 4 && pi < pad.length) {
-            if (!set.has(pad[pi])) set.add(pad[pi]);
-            pi++;
-          }
-          var opts = Array.from(set);
-          var s = (typeof seedNum === "number" ? seedNum : cleanCorrect.length * 31) >>> 0;
+          for (var i = 0; i < picked.length && set.size < 4; i++) set.add(picked[i]);
+          var pad = ["अन्य समकक्ष शब्द", "संबंधित पर्याय", "वैकल्पिक पद", "निर्धारित मानदंड"], pi = 0;
+          while (set.size < 4 && pi < pad.length) { if (!set.has(pad[pi])) set.add(pad[pi]); pi++; }
+          var opts = Array.from(set), s = (typeof seedNum === "number" ? seedNum : cleanCorrect.length * 31) >>> 0;
           for (var k = opts.length - 1; k > 0; k--) {
             s = (s * 1664525 + 1013904223) >>> 0;
-            var r = s % (k + 1);
-            var tmp = opts[k];
-            opts[k] = opts[r];
-            opts[r] = tmp;
+            var r = s % (k + 1), tmp = opts[k]; opts[k] = opts[r]; opts[r] = tmp;
           }
           return { options: opts, answer: opts.indexOf(cleanCorrect) };
         }
 
         var CORE_GLOSSARY = [
-          ["Office Memorandum", "कार्यालय ज्ञापन", 1],
-          ["Department of Official Language", "राजभाषा विभाग", 5],
-          ["Adjournment", "स्थगन", 0],
-          ["Circular", "परिपत्र", 1],
-          ["Ad Hoc Committee", "तदर्थ समिति", 5],
-          ["Demand for Grants", "अनुदान की माँगें", 2],
-          ["Finance Bill", "वित्त विधेयक", 2],
-          ["Unstarred Question", "अतारांकित प्रश्न", 0],
-          ["Crossing the Floor", "दल-बदल करना", 0],
-          ["Motion of Thanks", "धन्यवाद प्रस्ताव", 0],
-          ["Prorogation", "सत्रावसान", 0],
-          ["Dissolution", "विघटन", 0],
-          ["Enclosure", "अनुलग्नक", 1],
-          ["Lateral Transfer", "पार्श्व स्थानांतरण", 4],
-          ["Downward Communication", "अधोमुखी संचार", 5],
-          ["Gazette Notification", "राजपत्र अधिसूचना", 3],
-          ["Quashing", "अभिखंडन", 3],
-          ["Quorum", "गणपूर्ति", 0],
-          ["Sine Die", "अनिश्चित काल के लिए", 0],
-          ["Sub Judice", "न्यायाधीन", 3],
-          ["Ultra Vires", "अधिकार क्षेत्र से बाहर", 3],
-          ["Vote on Account", "लेखानुदान", 2],
-          ["Consolidated Fund", "संचित निधि", 2],
-          ["Contingency Fund", "आकस्मिकता निधि", 2],
-          ["Audit Objection", "लेखा परीक्षा आपत्ति", 2],
+          ["Office Memorandum", "कार्यालय ज्ञापन", 1], ["Department of Official Language", "राजभाषा विभाग", 5],
+          ["Adjournment", "स्थगन", 0], ["Circular", "परिपत्र", 1], ["Ad Hoc Committee", "तदर्थ समिति", 5],
+          ["Demand for Grants", "अनुदान की माँगें", 2], ["Finance Bill", "वित्त विधेयक", 2],
+          ["Unstarred Question", "अतारांकित प्रश्न", 0], ["Crossing the Floor", "दल-बदल करना", 0],
+          ["Motion of Thanks", "धन्यवाद प्रस्ताव", 0], ["Prorogation", "सत्रावसान", 0],
+          ["Dissolution", "विघटन", 0], ["Enclosure", "अनुलग्नक", 1], ["Lateral Transfer", "पार्श्व स्थानांतरण", 4],
+          ["Downward Communication", "अधोमुखी संचार", 5], ["Gazette Notification", "राजपत्र अधिसूचना", 3],
+          ["Quashing", "अभिखंडन", 3], ["Quorum", "गणपूर्ति", 0], ["Sine Die", "अनिश्चित काल के लिए", 0],
+          ["Sub Judice", "न्यायाधीन", 3], ["Ultra Vires", "अधिकार क्षेत्र से बाहर", 3],
+          ["Vote on Account", "लेखानुदान", 2], ["Consolidated Fund", "संचित निधि", 2],
+          ["Contingency Fund", "आकस्मिकता निधि", 2], ["Audit Objection", "लेखा परीक्षा आपत्ति", 2],
           ["Emoluments", "परिलब्धियाँ", 4]
         ];
-
-        var G_PREFIXES = [
-          ["Revised", "संशोधित"], ["Interim", "अंतरिम"], ["Supplementary", "पूरक"],
-          ["Annual", "वार्षिक"], ["Statutory", "सांविधिक"], ["Administrative", "प्रशासनिक"],
-          ["Confidential", "गोपनीय"], ["Urgent", "अत्यावश्यक"], ["Special", "विशेष"],
-          ["Consolidated", "समेकित"], ["Preliminary", "प्रारंभिक"], ["Joint", "संयुक्त"],
-          ["Regional", "क्षेत्रीय"], ["Central", "केंद्रीय"], ["Draft", "प्रारूप"],
-          ["Final", "अंतिम"], ["Official", "आधिकारिक"], ["Mandatory", "अनिवार्य"]
-        ];
-        var G_TAILS = [
-          ["Directive", "निदेश"], ["Report", "प्रतिवेदन"], ["Return", "विवरणी"],
-          ["Register", "पंजी"], ["Statement", "विवरण"], ["Note", "टिप्पणी"],
-          ["Summary", "सारांश"], ["Schedule", "अनुसूची"], ["Form", "प्रपत्र"],
-          ["Procedure", "प्रक्रिया"], ["Cell", "प्रकोष्ठ"], ["Division", "प्रभाग"],
-          ["Wing", "स्कंध"], ["Code", "संहिता"], ["Rule", "नियम"],
-          ["Order", "आदेश"], ["Proposal", "प्रस्ताव"], ["Brief", "संक्षेप"]
-        ];
+        var G_PREFIXES = [["Revised", "संशोधित"], ["Interim", "अंतरिम"], ["Supplementary", "पूरक"], ["Annual", "वार्षिक"], ["Statutory", "सांविधिक"], ["Administrative", "प्रशासनिक"], ["Confidential", "गोपनीय"], ["Urgent", "अत्यावश्यक"], ["Special", "विशेष"], ["Consolidated", "समेकित"], ["Preliminary", "प्रारंभिक"], ["Joint", "संयुक्त"], ["Regional", "क्षेत्रीय"], ["Central", "केंद्रीय"], ["Draft", "प्रारूप"], ["Final", "अंतिम"], ["Official", "आधिकारिक"], ["Mandatory", "अनिवार्य"]];
+        var G_TAILS = [["Directive", "निदेश"], ["Report", "प्रतिवेदन"], ["Return", "विवरणी"], ["Register", "पंजी"], ["Statement", "विवरण"], ["Note", "टिप्पणी"], ["Summary", "सारांश"], ["Schedule", "अनुसूची"], ["Form", "प्रपत्र"], ["Procedure", "प्रक्रिया"], ["Cell", "प्रकोष्ठ"], ["Division", "प्रभाग"], ["Wing", "स्कंध"], ["Code", "संहिता"], ["Rule", "नियम"], ["Order", "आदेश"], ["Proposal", "प्रस्ताव"], ["Brief", "संक्षेप"]];
 
         function fillGlossary(packId, target, diffs, sections, offset) {
-          var arr = [];
-          var idx = 0;
-          var coreLen = CORE_GLOSSARY.length;
-          var pLen = G_PREFIXES.length;
-          var tLen = G_TAILS.length;
-
+          var arr = [], idx = 0, coreLen = CORE_GLOSSARY.length, pLen = G_PREFIXES.length, tLen = G_TAILS.length;
           if (offset === 0) {
             for (var c = 0; c < coreLen && arr.length < target; c++) {
-              var cg = CORE_GLOSSARY[c];
-              var stemC = 'Choose the exact Hindi equivalent of "' + cg[0] + '":';
+              var cg = CORE_GLOSSARY[c], stemC = 'Choose the exact Hindi equivalent of "' + cg[0] + '":';
               if (globalUsed.has(stemC.toLowerCase())) continue;
               globalUsed.add(stemC.toLowerCase());
-              var sameSecPool = CORE_GLOSSARY.filter(function (x, xi) { return xi !== c && x[2] === cg[2]; }).map(function (x) { return x[1]; });
-              var allGPool = CORE_GLOSSARY.filter(function (x, xi) { return xi !== c; }).map(function (x) { return x[1]; });
-              var packedC = makeOptSet(cg[1], sameSecPool.concat(allGPool), c + 17);
-              arr.push({
-                id: packId + "_" + arr.length,
-                packId: packId,
-                track: "glossary",
-                section: sections ? sections[cg[2] % sections.length] : GLOSSARY_SECTIONS[cg[2]],
-                diff: diffs[0],
-                stem: stemC,
-                options: packedC.options,
-                answer: packedC.answer,
-                ttsEn: cg[0],
-                ttsHi: cg[1],
-                explain: "<strong>" + cg[0] + "</strong> ↔ <strong>" + cg[1] + "</strong> (Standard Rajbhasha / CSTT administrative term)."
-              });
+              var pool = CORE_GLOSSARY.filter(function (x, xi) { return xi !== c; }).map(function (x) { return x[1]; });
+              var packedC = makeOptSet(cg[1], pool, c + 17);
+              arr.push({ id: packId + "_" + arr.length, packId: packId, track: "glossary", section: sections ? sections[cg[2] % sections.length] : GLOSSARY_SECTIONS[cg[2]], diff: diffs[0], stem: stemC, options: packedC.options, answer: packedC.answer, ttsEn: cg[0], ttsHi: cg[1], explain: "<strong>" + cg[0] + "</strong> ↔ <strong>" + cg[1] + "</strong> (Standard Rajbhasha / CSTT administrative term)." });
             }
           }
-
           var guard = 0;
           while (arr.length < target && guard < target * 15) {
             guard++;
-            var n = offset + idx++;
-            var base = CORE_GLOSSARY[n % coreLen];
-            var pref = G_PREFIXES[Math.floor(n / coreLen) % pLen];
-            var tail = G_TAILS[Math.floor(n / (coreLen * pLen)) % tLen];
-            var cycle = Math.floor(n / (coreLen * pLen * tLen));
-
+            var n = offset + idx++, base = CORE_GLOSSARY[n % coreLen], pref = G_PREFIXES[Math.floor(n / coreLen) % pLen], tail = G_TAILS[Math.floor(n / (coreLen * pLen)) % tLen], cycle = Math.floor(n / (coreLen * pLen * tLen));
             var en = pref[0] + " " + base[0] + " " + tail[0] + (cycle > 0 ? " Series " + (cycle + 1) : "");
             var hi = pref[1] + " " + base[1] + " " + tail[1] + (cycle > 0 ? " श्रृंखला " + (cycle + 1) : "");
             var stem = 'Choose the exact Hindi equivalent of "' + en + '":';
             if (globalUsed.has(stem.toLowerCase())) continue;
             globalUsed.add(stem.toLowerCase());
-
             var d1 = G_PREFIXES[(n + 3) % pLen][1] + " " + CORE_GLOSSARY[(n + 7) % coreLen][1] + " " + tail[1] + (cycle > 0 ? " श्रृंखला " + (cycle + 1) : "");
             var d2 = pref[1] + " " + CORE_GLOSSARY[(n + 13) % coreLen][1] + " " + G_TAILS[(n + 5) % tLen][1] + (cycle > 0 ? " श्रृंखला " + (cycle + 1) : "");
             var d3 = G_PREFIXES[(n + 9) % pLen][1] + " " + base[1] + " " + G_TAILS[(n + 11) % tLen][1] + (cycle > 0 ? " श्रृंखला " + (cycle + 1) : "");
             var d4 = G_PREFIXES[(n + 4) % pLen][1] + " " + CORE_GLOSSARY[(n + 2) % coreLen][1] + " " + tail[1] + (cycle > 0 ? " श्रृंखला " + (cycle + 1) : "");
-            var d5 = pref[1] + " " + CORE_GLOSSARY[(n + 19) % coreLen][1] + " " + G_TAILS[(n + 8) % tLen][1] + (cycle > 0 ? " श्रृंखला " + (cycle + 1) : "");
-            var packed = makeOptSet(hi, [d1, d2, d3, d4, d5], n + arr.length * 13);
-            var secIdx = arr.length % 6;
-
-            arr.push({
-              id: packId + "_" + arr.length,
-              packId: packId,
-              track: "glossary",
-              section: sections ? sections[secIdx] : GLOSSARY_SECTIONS[base[2]],
-              diff: diffs[arr.length % diffs.length],
-              stem: stem,
-              options: packed.options,
-              answer: packed.answer,
-              ttsEn: en,
-              ttsHi: hi,
-              explain: "<strong>" + en + "</strong> ↔ <strong>" + hi + "</strong>."
-            });
+            var packed = makeOptSet(hi, [d1, d2, d3, d4], n + arr.length * 13);
+            arr.push({ id: packId + "_" + arr.length, packId: packId, track: "glossary", section: sections ? sections[arr.length % 6] : GLOSSARY_SECTIONS[base[2]], diff: diffs[arr.length % diffs.length], stem: stem, options: packed.options, answer: packed.answer, ttsEn: en, ttsHi: hi, explain: "<strong>" + en + "</strong> ↔ <strong>" + hi + "</strong>." });
           }
           BANKS[packId] = arr;
         }
@@ -1576,48 +1051,20 @@
           ["Indispensable", "Indispensible", "Indespensable", "Indispansable", "/ˌɪndɪˈspensəbl/", "इंडिस्पेंसेबल", "अपरिहार्य", "Ends in -able, not -ible."],
           ["Guarantee", "Garantee", "Guarante", "Guarentee", "/ˌɡærənˈtiː/", "गैरंटी", "गारंटी", "Starts with 'gua-', ends in double e."]
         ];
-
-        var SP_CONTEXTS = [
-          "in official records", "in the Gazette", "in parliamentary debates", "in cabinet files",
-          "in audit memos", "in service manuals", "in legal notices", "in departmental circulars",
-          "in standing orders", "in annual reports", "in drafting notes", "in budget papers"
-        ];
+        var SP_CONTEXTS = ["in official records", "in the Gazette", "in parliamentary debates", "in cabinet files", "in audit memos", "in service manuals", "in legal notices", "in departmental circulars", "in standing orders", "in annual reports", "in drafting notes", "in budget papers"];
 
         function fillSpelling(packId, target, diffs, sections, offset) {
-          var arr = [];
-          var sLen = SPELLING_SEED.length;
-          var cLen = SP_CONTEXTS.length;
-          var idx = 0;
-          var guard = 0;
-
+          var arr = [], sLen = SPELLING_SEED.length, cLen = SP_CONTEXTS.length, idx = 0, guard = 0;
           while (arr.length < target && guard < target * 15) {
             guard++;
-            var n = offset + idx++;
-            var s = SPELLING_SEED[n % sLen];
-            var ctx = SP_CONTEXTS[Math.floor(n / sLen) % cLen];
-            var cycle = Math.floor(n / (sLen * cLen));
-            var label = offset === 0 && n < sLen
-              ? "Identify the correctly spelt word:"
-              : "Select the correctly spelt word used " + ctx + (cycle > 0 ? " (Set " + (cycle + 1) + ")" : "") + ":";
+            var n = offset + idx++, s = SPELLING_SEED[n % sLen], ctx = SP_CONTEXTS[Math.floor(n / sLen) % cLen], cycle = Math.floor(n / (sLen * cLen));
+            var label = offset === 0 && n < sLen ? "Identify the correctly spelt word:" : "Select the correctly spelt word used " + ctx + (cycle > 0 ? " (Set " + (cycle + 1) + ")" : "") + ":";
             var dedup = (label + " " + s[0] + " " + n).toLowerCase();
             if (globalUsed.has(dedup)) continue;
             globalUsed.add(dedup);
-
             var packed = makeOptSet(s[0], [s[1], s[2], s[3]], n + arr.length * 29);
             var secIdx = arr.length % 6;
-            arr.push({
-              id: packId + "_" + arr.length,
-              packId: packId,
-              track: "spelling",
-              section: sections ? sections[secIdx] : SPELLING_SECTIONS[secIdx],
-              diff: diffs[arr.length % diffs.length],
-              stem: label,
-              options: packed.options,
-              answer: packed.answer,
-              ttsEn: s[0],
-              ttsHi: s[5] + ". अर्थ: " + s[6],
-              explain: "<strong>" + s[0] + "</strong> · IPA: <code>" + s[4] + "</code> · हिंदी उच्चारण: <strong>" + s[5] + "</strong> · अर्थ: <strong>" + s[6] + "</strong> · Trap: " + s[7]
-            });
+            arr.push({ id: packId + "_" + arr.length, packId: packId, track: "spelling", section: sections ? sections[secIdx] : SPELLING_SECTIONS[secIdx], diff: diffs[arr.length % diffs.length], stem: label, options: packed.options, answer: packed.answer, ttsEn: s[0], ttsHi: s[5] + ". अर्थ: " + s[6], explain: "<strong>" + s[0] + "</strong> · IPA: <code>" + s[4] + "</code> · हिंदी उच्चारण: <strong>" + s[5] + "</strong> · अर्थ: <strong>" + s[6] + "</strong> · Trap: " + s[7] });
           }
           BANKS[packId] = arr;
         }
@@ -1656,118 +1103,42 @@
           ["For information and guidance", "सूचना एवं मार्गदर्शन हेतु", "Copies are forwarded for information and guidance.", 2],
           ["Turn a deaf ear", "अनसुना करना", "The committee did not turn a deaf ear to grievances.", 3]
         ];
-
-        var PH_MODS = [
-          ["for review", "समीक्षा हेतु"], ["in this session", "इस सत्र में"], ["at headquarters", "मुख्यालय में"],
-          ["at regional level", "क्षेत्रीय स्तर पर"], ["under the Act", "अधिनियम के अंतर्गत"],
-          ["by the board", "बोर्ड द्वारा"], ["within due time", "नियत समय में"],
-          ["for compliance", "अनुपालन हेतु"], ["as directed", "निदेशानुसार"],
-          ["in official record", "सरकारी अभिलेख में"], ["during inquiry", "जांच के दौरान"],
-          ["before submission", "प्रस्तुति से पूर्व"], ["on priority basis", "प्राथमिकता के आधार पर"],
-          ["for confirmation", "पुष्टि हेतु"], ["across all units", "सभी इकाइयों में"]
-        ];
-
-        var usedEnPhrases = new Set();
-        var usedHiPhrases = new Set();
+        var PH_MODS = [["for review", "समीक्षा हेतु"], ["in this session", "इस सत्र में"], ["at headquarters", "मुख्यालय में"], ["at regional level", "क्षेत्रीय स्तर पर"], ["under the Act", "अधिनियम के अंतर्गत"], ["by the board", "बोर्ड द्वारा"], ["within due time", "नियत समय में"], ["for compliance", "अनुपालन हेतु"], ["as directed", "निदेशानुसार"], ["in official record", "सरकारी अभिलेख में"], ["during inquiry", "जांच के दौरान"], ["before submission", "प्रस्तुति से पूर्व"], ["on priority basis", "प्राथमिकता के आधार पर"], ["for confirmation", "पुष्टि हेतु"], ["across all units", "सभी इकाइयों में"]];
+        var usedEnPhrases = new Set(), usedHiPhrases = new Set();
 
         function fillPhrases(packId, target, offset, tierBounds) {
-          var arr = [];
-          var pLen = PHRASE_CORPUS.length;
-          var mLen = PH_MODS.length;
-          var cursor = 0;
-          var guard = 0;
-
+          var arr = [], pLen = PHRASE_CORPUS.length, mLen = PH_MODS.length, cursor = 0, guard = 0;
           while (arr.length < target && guard < target * 20) {
             guard++;
-            var n = offset + cursor++;
-            var base = PHRASE_CORPUS[n % pLen];
-            var modIdx = Math.floor(n / pLen);
-            var en = base[0];
-            var hi = base[1];
-            var ctxSent = base[2];
-
+            var n = offset + cursor++, base = PHRASE_CORPUS[n % pLen], modIdx = Math.floor(n / pLen);
+            var en = base[0], hi = base[1], ctxSent = base[2];
             if (modIdx > 0) {
-              var m1 = PH_MODS[(modIdx - 1) % mLen];
-              var m2Idx = Math.floor((modIdx - 1) / mLen);
-              if (m2Idx === 0) {
-                en = base[0] + " " + m1[0];
-                hi = m1[1] + " " + base[1];
-              } else {
-                var m2 = PH_MODS[(m2Idx - 1) % mLen];
-                en = base[0] + " " + m1[0] + " " + m2[0];
-                hi = m2[1] + " " + m1[1] + " " + base[1];
-              }
+              var m1 = PH_MODS[(modIdx - 1) % mLen], m2Idx = Math.floor((modIdx - 1) / mLen);
+              if (m2Idx === 0) { en = base[0] + " " + m1[0]; hi = m1[1] + " " + base[1]; }
+              else { var m2 = PH_MODS[(m2Idx - 1) % mLen]; en = base[0] + " " + m1[0] + " " + m2[0]; hi = m2[1] + " " + m1[1] + " " + base[1]; }
             }
-
             if (usedEnPhrases.has(en.toLowerCase()) || usedHiPhrases.has(hi.toLowerCase())) continue;
-
-            var fmt = arr.length % 4;
-            var stem = "";
-            var correct = "";
-            var poolMode = "hi";
-
-            if (fmt === 0) {
-              stem = 'Choose the exact Hindi equivalent of the phrase: "' + en + '"';
-              correct = hi;
-              poolMode = "hi";
-            } else if (fmt === 1) {
-              stem = 'दिए गए हिंदी वाक्यांश का सही अंग्रेज़ी रूप चुनें: "' + hi + '"';
-              correct = en;
-              poolMode = "en";
-            } else if (fmt === 2) {
-              stem = 'Fill in the blank / choose the best Hindi meaning in official context: "_____" (' + en + ")";
-              correct = hi;
-              poolMode = "hi";
-            } else {
-              stem = 'Match the formal idiom or expression to its English equivalent: "' + hi + '"';
-              correct = en;
-              poolMode = "en";
-            }
-
+            var fmt = arr.length % 4, stem = "", correct = "", poolMode = "hi";
+            if (fmt === 0) { stem = 'Choose the exact Hindi equivalent of the phrase: "' + en + '"'; correct = hi; poolMode = "hi"; }
+            else if (fmt === 1) { stem = 'दिए गए हिंदी वाक्यांश का सही अंग्रेज़ी रूप चुनें: "' + hi + '"'; correct = en; poolMode = "en"; }
+            else if (fmt === 2) { stem = 'Fill in the blank / choose the best Hindi meaning in official context: "_____" (' + en + ")"; correct = hi; poolMode = "hi"; }
+            else { stem = 'Match the formal idiom or expression to its English equivalent: "' + hi + '"'; correct = en; poolMode = "en"; }
             if (globalUsed.has(stem.toLowerCase())) continue;
-            globalUsed.add(stem.toLowerCase());
-            usedEnPhrases.add(en.toLowerCase());
-            usedHiPhrases.add(hi.toLowerCase());
-
-            var candPhrases = [];
+            globalUsed.add(stem.toLowerCase()); usedEnPhrases.add(en.toLowerCase()); usedHiPhrases.add(hi.toLowerCase());
+            var cands = [];
             for (var pi = 1; pi <= 10; pi++) {
-              var dp = PHRASE_CORPUS[(n + pi * 3) % pLen];
-              if (dp[0] === base[0]) continue;
-              var dEn = dp[0];
-              var dHi = dp[1];
+              var dp = PHRASE_CORPUS[(n + pi * 3) % pLen]; if (dp[0] === base[0]) continue;
+              var dEn = dp[0], dHi = dp[1];
               if (modIdx > 0) {
-                var dm1 = PH_MODS[(modIdx - 1) % mLen];
-                var dm2Idx = Math.floor((modIdx - 1) / mLen);
-                if (dm2Idx === 0) {
-                  dEn = dp[0] + " " + dm1[0];
-                  dHi = dm1[1] + " " + dp[1];
-                } else {
-                  var dm2 = PH_MODS[(dm2Idx - 1) % mLen];
-                  dEn = dp[0] + " " + dm1[0] + " " + dm2[0];
-                  dHi = dm2[1] + " " + dm1[1] + " " + dp[1];
-                }
+                var dm1 = PH_MODS[(modIdx - 1) % mLen], dm2Idx = Math.floor((modIdx - 1) / mLen);
+                if (dm2Idx === 0) { dEn = dp[0] + " " + dm1[0]; dHi = dm1[1] + " " + dp[1]; }
+                else { var dm2 = PH_MODS[(dm2Idx - 1) % mLen]; dEn = dp[0] + " " + dm1[0] + " " + dm2[0]; dHi = dm2[1] + " " + dm1[1] + " " + dp[1]; }
               }
-              candPhrases.push(poolMode === "hi" ? dHi : dEn);
+              cands.push(poolMode === "hi" ? dHi : dEn);
             }
-            var packed = makeOptSet(correct, candPhrases, n + arr.length * 19);
-
-            var diff = arr.length < tierBounds.easy
-              ? "Easy"
-              : (arr.length < tierBounds.mod ? "Moderate" : "Difficult");
-
-            arr.push({
-              id: packId + "_" + arr.length,
-              packId: packId,
-              track: "phrases",
-              section: PHRASE_SECTIONS[base[3]],
-              diff: diff,
-              stem: stem,
-              options: packed.options,
-              answer: packed.answer,
-              ttsEn: en,
-              ttsHi: hi,
-              explain: "<strong>" + en + "</strong> ↔ <strong>" + hi + "</strong>" + (modIdx === 0 ? " · Example: " + ctxSent : "")
-            });
+            var packed = makeOptSet(correct, cands, n + arr.length * 19);
+            var diff = arr.length < tierBounds.easy ? "Easy" : (arr.length < tierBounds.mod ? "Moderate" : "Difficult");
+            arr.push({ id: packId + "_" + arr.length, packId: packId, track: "phrases", section: PHRASE_SECTIONS[base[3]], diff: diff, stem: stem, options: packed.options, answer: packed.answer, ttsEn: en, ttsHi: hi, explain: "<strong>" + en + "</strong> ↔ <strong>" + hi + "</strong>" + (modIdx === 0 ? " · Example: " + ctxSent : "") });
           }
           BANKS[packId] = arr;
         }
@@ -1777,327 +1148,143 @@
           ["A", "Adjournment", "Suspension of a meeting or legislative sitting to a later time", "स्थगन"],
           ["A", "Affidavit", "Written sworn statement verified under oath for official use", "शपथ-पत्र"],
           ["A", "Allocation", "Formal distribution of funds, resources, or official duties", "आवंटन"],
-          ["A", "Amendment", "Formal change or addition made to a bill, law, or rule", "संशोधन"],
-          ["A", "Appropriation", "Authorized allocation of public funds for a specified purpose", "विनियोग"],
           ["B", "Ballot", "Process or paper used for confidential official voting", "मतपत्र / मतदान"],
           ["B", "Beneficiary", "Person or entity entitled to receive funds or benefits", "लाभार्थी"],
-          ["B", "Bilateral", "Involving or binding two states, ministries, or parties", "द्विपक्षीय"],
-          ["B", "Budgetary", "Relating to approved estimates of public income and expenditure", "बजटीय"],
-          ["B", "Bureaucracy", "System of administration managed by appointed civil servants", "नौकरशाही"],
           ["C", "Cadre", "Organized group or hierarchy of sanctioned civil service posts", "संवर्ग"],
           ["C", "Circular", "Official notice distributed simultaneously to multiple offices", "परिपत्र"],
-          ["C", "Clemency", "Mercy or leniency shown in reducing an official penalty", "क्षमादान / दया"],
-          ["C", "Cognizable", "Offence in which police may act or arrest without a warrant", "संज्ञेय"],
           ["C", "Corrigendum", "Official correction issued for an error in a published document", "शुद्धिपत्र"],
           ["D", "Deputation", "Temporary assignment of an officer to another department", "प्रतिनियुक्ति"],
           ["D", "Disbursement", "Official payout of money from a public treasury or fund", "संवितरण"],
-          ["D", "Directive", "Authoritative instruction issued by a competent government authority", "निदेश"],
-          ["D", "Domicile", "Permanent legal residence recognized for official purposes", "अधिवास"],
           ["E", "Emoluments", "Total salary, fees, and allowances attached to an official post", "परिलब्धियाँ"],
           ["E", "Endorsement", "Written note forwarding a copy of an order for action or record", "पृष्ठांकन"],
-          ["E", "Enactment", "Formal passing of a legislative bill into binding law", "अधिनियमन"],
-          ["E", "Exemption", "Official release from a duty, tax, or statutory requirement", "छूट / विमुक्ति"],
           ["F", "Forfeiture", "Loss of property, pay, or right due to breach or default", "समपहरण"],
-          ["F", "Fiduciary", "Position involving legal trust to manage public assets", "न्यासीय"],
           ["F", "Fiscal", "Relating to government revenue, taxation, and public finance", "राजकोषीय"],
-          ["F", "Format", "Prescribed official layout for drafting reports or statements", "प्रारूप"],
           ["G", "Gazette", "Official government journal publishing laws and appointments", "राजपत्र"],
           ["G", "Gratuity", "Lump-sum retirement benefit paid for completed qualifying service", "उपदान"],
-          ["G", "Grievance", "Formal complaint submitted regarding service or public issues", "शिकायत / परिवेदना"],
-          ["G", "Guidelines", "Standard advisory instructions issued to ensure uniform action", "दिशानिर्देश"],
-          ["H", "Head of Department", "Competent authority heading a wing or office", "विभागाध्यक्ष"],
           ["H", "Honorarium", "Token payment given for special or non-recurring official service", "मानदेय"],
-          ["H", "Hearing", "Formal proceeding where parties present arguments or evidence", "सुनवाई"],
           ["H", "Hierarchy", "Ranked chain of command within an administrative organization", "पदानुक्रम"],
           ["I", "Impeachment", "Constitutional process to remove a high public functionary", "महाभियोग"],
           ["I", "Incumbent", "Officer currently holding a specified public post", "पदधारी"],
-          ["I", "Indemnity", "Security or protection against official loss or legal liability", "क्षतिपूर्ति"],
-          ["I", "Injunction", "Court order directing a party to do or refrain from an act", "व्यादेश"],
           ["J", "Jurisdiction", "Official legal authority to govern or adjudicate", "अधिकार-क्षेत्र"],
-          ["J", "Judicial", "Relating to courts, judges, or administration of justice", "न्यायिक"],
           ["J", "Justification", "Valid administrative reason supporting a proposal or expenditure", "औचित्य"],
-          ["J", "Joint Secretary", "Senior officer heading a division in a government ministry", "संयुक्त सचिव"],
           ["K", "Key Result Area", "Primary measurable objective assigned to an officer or unit", "प्रमुख परिणाम क्षेत्र"],
-          ["K", "Knowledge Portal", "Official digital repository for departmental manuals and rules", "ज्ञान पोर्टल"],
           ["K", "Kind Attention", "Formal marking directing correspondence to a specific officer", "कृपया ध्यान दें"],
           ["L", "Lien", "Right to hold a substantive post while temporarily serving elsewhere", "पुनर्ग्रहणाधिकार"],
-          ["L", "Legislation", "Laws formally enacted by a competent legislative body", "विधान"],
-          ["L", "Liability", "Legally binding financial or administrative obligation", "दायित्व"],
           ["L", "Liaison", "Official coordination and communication between departments", "संपर्क / समन्वय"],
           ["M", "Mandamus", "Judicial writ commanding a public authority to perform a duty", "परमादेश"],
           ["M", "Memorandum", "Brief written official communication for internal circulation", "ज्ञापन"],
-          ["M", "Minutes", "Official concise record of proceedings and decisions in a meeting", "कार्यवृत्त"],
-          ["M", "Moratorium", "Authorized temporary suspension of a payment or activity", "अधिस्थगन"],
           ["N", "Nodal Agency", "Lead department coordinating a multi-agency programme", "नोडल अभिकरण"],
           ["N", "Notification", "Official public announcement published in the Gazette", "अधिसूचना"],
-          ["N", "Noting", "Written remarks on a file summarizing facts and recommendations", "टिप्पण"],
-          ["N", "Nomination", "Formal proposal of a person for appointment or election", "नामांकन"],
           ["O", "Ombudsman", "Independent official investigating complaints against administration", "लोकपाल"],
           ["O", "Ordinance", "Temporary law promulgated by the executive during recess", "अध्यादेश"],
-          ["O", "Outlay", "Total funds proposed or spent on a scheme or project", "परिव्यय"],
-          ["O", "Oversight", "Supervisory review ensuring lawful and efficient execution", "पर्यवेक्षण"],
           ["P", "Prorogation", "Formal termination of a legislative session by the head of state", "सत्रावसान"],
           ["P", "Precedent", "Earlier decision serving as a guiding standard in future cases", "पूर्वोदाहरण"],
-          ["P", "Probation", "Initial trial period assessing a newly appointed officer", "परिवीक्षा"],
-          ["P", "Protocol", "Official code of procedure and diplomatic etiquette", "प्रोटोकॉल / शिष्टाचार"],
           ["Q", "Quorum", "Minimum number of members required to conduct official business", "गणपूर्ति"],
-          ["Q", "Quota", "Fixed share or allocation reserved for a category or group", "कोटा / नियतांश"],
           ["Q", "Quash", "To legally annul, invalidate, or set aside an official order", "अभिखंडित करना"],
-          ["Q", "Questionnaire", "Structured set of official questions issued for surveys or data", "प्रश्नावली"],
           ["R", "Ratification", "Formal confirmation giving validity to an act or treaty", "अनुसमर्थन"],
-          ["R", "Reconciliation", "Verification bringing two accounting records into agreement", "समाधान / मिलान"],
           ["R", "Reimbursement", "Repayment of expenses already incurred on official duty", "प्रतिपूर्ति"],
-          ["R", "Resolution", "Formal decision adopted by a legislative body or committee", "संकल्प"],
-          ["R", "Retrospective", "Taking effect from a past date prior to enactment", "भूतलक्षी"],
           ["S", "Sanction", "Formal written approval granted by a competent authority", "मंजूरी / स्वीकृति"],
-          ["S", "Scrutiny", "Close, careful examination of records, bills, or applications", "संवीक्षा"],
-          ["S", "Statute", "Formal written law enacted by a competent legislature", "संविधि / अधिनियम"],
           ["S", "Superannuation", "Mandatory retirement upon reaching the prescribed age limit", "अधिवर्षिता"],
-          ["S", "Surcharge", "Additional charge or tax levied on top of an existing duty", "अधिभार"],
           ["T", "Tariff", "Official schedule of customs duties, taxes, or service charges", "प्रशुल्क"],
-          ["T", "Tenure", "Fixed statutory period for which an office is held", "कार्यकाल"],
           ["T", "Tribunal", "Specialized quasi-judicial body established to resolve disputes", "अधिकरण"],
-          ["T", "Tender", "Formal written offer to supply goods or execute public works", "निविदा"],
           ["U", "Ultra Vires", "Beyond the legal power or authority conferred by statute", "अधिकार क्षेत्र से बाहर"],
           ["U", "Unanimous", "Agreed upon by every participating member without dissent", "सर्वसम्मत"],
-          ["U", "Undertaking", "Formal pledge or government-owned public enterprise", "उपक्रम"],
-          ["U", "Utilization", "Effective deployment of sanctioned funds for approved works", "उपयोगिता / व्यय"],
           ["V", "Vacancy", "Unfilled sanctioned post available for recruitment or promotion", "रिक्ति"],
-          ["V", "Validation", "Formal confirmation giving legal effect to an earlier act", "विधिमान्यकरण"],
-          ["V", "Veto", "Constitutional power to reject or withhold assent to a decision", "वीटो / निषेधाधिकार"],
           ["V", "Vigilance", "Oversight mechanism ensuring integrity and preventing corruption", "सतर्कता"],
           ["W", "Waiver", "Voluntary relinquishment of a legal right or fee requirement", "अधित्यजन / छूट"],
-          ["W", "Warrant", "Written authorization issued by a magistrate or authority", "अधिपत्र / वारंट"],
           ["W", "Writ", "Formal written command issued by a higher court", "रिट / समादेश"],
-          ["W", "Working Group", "Specialized team formed to examine a policy or technical issue", "कार्य समूह"],
           ["X", "Xerox Copy", "Photocopy of an official record maintained for verification", "छायाप्रति"],
-          ["X", "X-Ray Inspection", "Non-invasive customs or security screening of official cargo", "एक्स-रे निरीक्षण"],
-          ["X", "X-Axis Indicator", "Horizontal reference metric in official statistical reports", "क्षैतिज अक्ष संकेतक"],
           ["X", "Xenial Protocol", "Formal hospitality guidelines observed for visiting dignitaries", "आतिथ्य शिष्टाचार"],
           ["Y", "Yearbook", "Official annual reference publication summarizing national data", "वार्षिकी"],
-          ["Y", "Yield", "Measured output or financial return from a public asset or tax", "प्रतिफल / उपज"],
           ["Y", "Yardstick", "Standard benchmark used to evaluate administrative performance", "मानदंड"],
-          ["Y", "Year-End Review", "Annual assessment of targets achieved during a financial year", "वर्षांत समीक्षा"],
-          ["Z", "Zone", "Designated administrative or operational geographical region", "अंचल / क्षेत्र"],
-          ["Z", "Zonal", "Pertaining to a designated administrative or interstate zone", "आंचलिक / क्षेत्रीय"],
           ["Z", "Zero Hour", "Unscheduled legislative period immediately after Question Hour", "शून्य काल"],
           ["Z", "Zero-Based Budget", "Budgeting method justifying every expense afresh from zero", "शून्य-आधारित बजट"]
         ];
-
-        var VOCAB_QUALIFIERS = [
-          ["in Official Records", "सरकारी अभिलेख में"],
-          ["for Cabinet File", "मंत्रिमंडल संचिका हेतु"],
-          ["under Service Rules", "सेवा नियमों के अंतर्गत"],
-          ["in Statutory Notice", "सांविधिक सूचना में"],
-          ["for Budget Estimate", "बजट प्राक्कलन हेतु"],
-          ["in Audit Report", "लेखा परीक्षा प्रतिवेदन में"],
-          ["under Standing Order", "स्थायी आदेश के अधीन"],
-          ["in Gazette Entry", "राजपत्र प्रविष्टि में"],
-          ["for Review Memo", "समीक्षा ज्ञापन हेतु"],
-          ["in Compliance Note", "अनुपालन टिप्पणी में"],
-          ["of Policy Circular", "नीति परिपत्र संबंधी"],
-          ["in Tribunal Order", "अधिकरण आदेश में"],
-          ["at Headquarters", "मुख्यालय स्तर पर"],
-          ["for Regional Office", "क्षेत्रीय कार्यालय हेतु"],
-          ["during Annual Session", "वार्षिक सत्र के दौरान"],
-          ["for Final Approval", "अंतिम अनुमोदन हेतु"],
-          ["under Fiscal Control", "राजकोषीय नियंत्रण में"],
-          ["in Public Interest", "जनहित में"],
-          ["for Departmental Action", "विभागीय कार्रवाई हेतु"],
-          ["in Legal Drafting", "विधिक प्रारूपण में"]
-        ];
-
-        var VOCAB_STAGES = [
-          ["Draft", "प्रारूप"],
-          ["Revised", "संशोधित"],
-          ["Interim", "अंतरिम"],
-          ["Annual", "वार्षिक"],
-          ["Consolidated", "समेकित"],
-          ["Confidential", "गोपनीय"],
-          ["Special", "विशेष"],
-          ["Mandatory", "अनिवार्य"]
-        ];
-
+        var VOCAB_QUALIFIERS = [["in Official Records", "सरकारी अभिलेख में"], ["for Cabinet File", "मंत्रिमंडल संचिका हेतु"], ["under Service Rules", "सेवा नियमों के अंतर्गत"], ["in Statutory Notice", "सांविधिक सूचना में"], ["for Budget Estimate", "बजट प्राक्कलन हेतु"], ["in Audit Report", "लेखा परीक्षा प्रतिवेदन में"], ["under Standing Order", "स्थायी आदेश के अधीन"], ["in Gazette Entry", "राजपत्र प्रविष्टि में"], ["for Review Memo", "समीक्षा ज्ञापन हेतु"], ["in Compliance Note", "अनुपालन टिप्पणी में"], ["of Policy Circular", "नीति परिपत्र संबंधी"], ["in Tribunal Order", "अधिकरण आदेश में"], ["at Headquarters", "मुख्यालय स्तर पर"], ["for Regional Office", "क्षेत्रीय कार्यालय हेतु"], ["during Annual Session", "वार्षिक सत्र के दौरान"], ["for Final Approval", "अंतिम अनुमोदन हेतु"], ["under Fiscal Control", "राजकोषीय नियंत्रण में"], ["in Public Interest", "जनहित में"], ["for Departmental Action", "विभागीय कार्रवाई हेतु"], ["in Legal Drafting", "विधिक प्रारूपण में"]];
+        var VOCAB_STAGES = [["Draft", "प्रारूप"], ["Revised", "संशोधित"], ["Interim", "अंतरिम"], ["Annual", "वार्षिक"], ["Consolidated", "समेकित"], ["Confidential", "गोपनीय"], ["Special", "विशेष"], ["Mandatory", "अनिवार्य"]];
         var vocabUsed = new Set();
 
         function fillAdminTrial50() {
-          var arr = [];
-          var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+          var arr = [], letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
           for (var i = 0; i < ADMIN_VOCAB_SEED.length && arr.length < 50; i++) {
-            var seed = ADMIN_VOCAB_SEED[i];
-            var stem = 'Choose the exact Hindi administrative equivalent of "' + seed[1] + '":';
+            var seed = ADMIN_VOCAB_SEED[i], stem = 'Choose the exact Hindi administrative equivalent of "' + seed[1] + '":';
             if (globalUsed.has(stem.toLowerCase())) continue;
             globalUsed.add(stem.toLowerCase());
             var pool = ADMIN_VOCAB_SEED.filter(function (_, idx) { return idx !== i; }).map(function (x) { return x[3]; });
             var packed = makeOptSet(seed[3], pool, i + 701);
-            arr.push({
-              id: "trial_admin_az_" + arr.length,
-              packId: "trial_admin_az",
-              track: "admin_az",
-              section: ADMIN_AZ_SECTIONS[arr.length % ADMIN_AZ_SECTIONS.length],
-              diff: "Easy",
-              stem: stem,
-              options: packed.options,
-              answer: packed.answer,
-              ttsEn: seed[1] + ". " + seed[2],
-              ttsHi: seed[3],
-              explain: "Letter " + letters[i % letters.length] + " · <strong>" + seed[1] + "</strong> ↔ <strong>" + seed[3] + "</strong><br/>• English Meaning: " + seed[2]
-            });
+            arr.push({ id: "trial_admin_az_" + arr.length, packId: "trial_admin_az", track: "admin_az", section: ADMIN_AZ_SECTIONS[arr.length % ADMIN_AZ_SECTIONS.length], diff: "Easy", stem: stem, options: packed.options, answer: packed.answer, ttsEn: seed[1] + ". " + seed[2], ttsHi: seed[3], explain: "Letter " + letters[i % letters.length] + " · <strong>" + seed[1] + "</strong> ↔ <strong>" + seed[3] + "</strong><br/>• English Meaning: " + seed[2] });
           }
           BANKS["trial_admin_az"] = arr;
         }
 
         function fillAdminVocab5000() {
-          var packId = "admin_vocab_5000";
-          var target = 5000;
-          var arr = [];
-          var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-          var byLetter = {};
+          var packId = "mega_admin_az", target = 5000, arr = [], letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), byLetter = {};
           for (var li = 0; li < letters.length; li++) byLetter[letters[li]] = [];
-          for (var si = 0; si < ADMIN_VOCAB_SEED.length; si++) {
-            var item = ADMIN_VOCAB_SEED[si];
-            if (byLetter[item[0]]) byLetter[item[0]].push(item);
-          }
-
-          var baseLen = ADMIN_VOCAB_SEED.length;
-          var qLen = VOCAB_QUALIFIERS.length;
-          var sLen = VOCAB_STAGES.length;
-          var roundByLetter = {};
+          for (var si = 0; si < ADMIN_VOCAB_SEED.length; si++) { var it = ADMIN_VOCAB_SEED[si]; if (byLetter[it[0]]) byLetter[it[0]].push(it); }
+          var baseLen = ADMIN_VOCAB_SEED.length, qLen = VOCAB_QUALIFIERS.length, sLen = VOCAB_STAGES.length, roundByLetter = {};
           for (var lr = 0; lr < letters.length; lr++) roundByLetter[letters[lr]] = 0;
-
           var guard = 0;
           while (arr.length < target && guard < target * 10) {
             guard++;
-            var letterIdx = arr.length % letters.length;
-            var letter = letters[letterIdx];
-            var bucket = byLetter[letter];
+            var letterIdx = arr.length % letters.length, letter = letters[letterIdx], bucket = byLetter[letter];
             if (!bucket || !bucket.length) continue;
-
-            var r = roundByLetter[letter]++;
-            var seed = bucket[r % bucket.length];
-            var cycle = Math.floor(r / bucket.length);
-
-            var enTerm = seed[1];
-            var enMeaning = seed[2];
-            var hiTerm = seed[3];
-
+            var r = roundByLetter[letter]++, seed = bucket[r % bucket.length], cycle = Math.floor(r / bucket.length);
+            var enTerm = seed[1], enMeaning = seed[2], hiTerm = seed[3];
             if (cycle > 0) {
-              var qIdx = (cycle - 1) % qLen;
-              var stIdx = Math.floor((cycle - 1) / qLen) % sLen;
-              var q = VOCAB_QUALIFIERS[qIdx];
-              if (cycle <= qLen) {
-                enTerm = seed[1] + " " + q[0];
-                hiTerm = seed[3] + " " + q[1];
-              } else {
-                var st = VOCAB_STAGES[stIdx];
-                enTerm = st[0] + " " + seed[1] + " " + q[0];
-                hiTerm = st[1] + " " + seed[3] + " " + q[1];
-              }
+              var qIdx = (cycle - 1) % qLen, stIdx = Math.floor((cycle - 1) / qLen) % sLen, q = VOCAB_QUALIFIERS[qIdx];
+              if (cycle <= qLen) { enTerm = seed[1] + " " + q[0]; hiTerm = seed[3] + " " + q[1]; }
+              else { var st = VOCAB_STAGES[stIdx]; enTerm = st[0] + " " + seed[1] + " " + q[0]; hiTerm = st[1] + " " + seed[3] + " " + q[1]; }
             }
-
-            var fmt = arr.length % 3;
-            var qStem = "";
-            var correct = "";
-            var poolMode = "hi";
-
-            if (fmt === 0) {
-              qStem = 'Choose the exact Hindi administrative equivalent of "' + enTerm + '":';
-              correct = hiTerm;
-              poolMode = "hi";
-            } else if (fmt === 1) {
-              qStem = 'दिए गए हिंदी प्रशासनिक शब्द का सही अंग्रेज़ी रूप चुनें: "' + hiTerm + '"';
-              correct = enTerm;
-              poolMode = "en";
-            } else {
-              qStem = 'Which official administrative term matches "' + enMeaning + '" ' + (cycle > 0 ? VOCAB_QUALIFIERS[(cycle - 1) % qLen][0] : "in standard usage") + "?";
-              correct = enTerm;
-              poolMode = "en";
-            }
-
+            var fmt = arr.length % 3, qStem = "", correct = "", poolMode = "hi";
+            if (fmt === 0) { qStem = 'Choose the exact Hindi administrative equivalent of "' + enTerm + '":'; correct = hiTerm; poolMode = "hi"; }
+            else if (fmt === 1) { qStem = 'दिए गए हिंदी प्रशासनिक शब्द का सही अंग्रेज़ी रूप चुनें: "' + hiTerm + '"'; correct = enTerm; poolMode = "en"; }
+            else { qStem = 'Which official administrative term matches "' + enMeaning + '" ' + (cycle > 0 ? VOCAB_QUALIFIERS[(cycle - 1) % qLen][0] : "in standard usage") + "?"; correct = enTerm; poolMode = "en"; }
             var vKey = (letter + "|" + enTerm + "|" + fmt).toLowerCase();
             if (globalUsed.has(qStem.toLowerCase()) || vocabUsed.has(vKey)) continue;
-            globalUsed.add(qStem.toLowerCase());
-            vocabUsed.add(vKey);
-
-            var seedPos = (letterIdx * 4 + r) % baseLen;
-            var candVocab = [];
+            globalUsed.add(qStem.toLowerCase()); vocabUsed.add(vKey);
+            var seedPos = (letterIdx * 4 + r) % baseLen, candVocab = [];
             for (var vi = 1; vi <= 12; vi++) {
-              var ds = ADMIN_VOCAB_SEED[(seedPos + vi * 5) % baseLen];
-              if (ds[1] === seed[1]) continue;
-              var dEnTerm = ds[1];
-              var dHiTerm = ds[3];
+              var ds = ADMIN_VOCAB_SEED[(seedPos + vi * 5) % baseLen]; if (ds[1] === seed[1]) continue;
+              var dEn = ds[1], dHi = ds[3];
               if (cycle > 0) {
-                var dqIdx = (cycle - 1) % qLen;
-                var dstIdx = Math.floor((cycle - 1) / qLen) % sLen;
-                var dq = VOCAB_QUALIFIERS[dqIdx];
-                if (cycle <= qLen) {
-                  dEnTerm = ds[1] + " " + dq[0];
-                  dHiTerm = ds[3] + " " + dq[1];
-                } else {
-                  var dst = VOCAB_STAGES[dstIdx];
-                  dEnTerm = dst[0] + " " + ds[1] + " " + dq[0];
-                  dHiTerm = dst[1] + " " + ds[3] + " " + dq[1];
-                }
+                var dq = VOCAB_QUALIFIERS[(cycle - 1) % qLen];
+                if (cycle <= qLen) { dEn = ds[1] + " " + dq[0]; dHi = ds[3] + " " + dq[1]; }
+                else { var dst = VOCAB_STAGES[Math.floor((cycle - 1) / qLen) % sLen]; dEn = dst[0] + " " + ds[1] + " " + dq[0]; dHi = dst[1] + " " + ds[3] + " " + dq[1]; }
               }
-              candVocab.push(poolMode === "hi" ? dHiTerm : dEnTerm);
+              candVocab.push(poolMode === "hi" ? dHi : dEn);
             }
-
             var packed = makeOptSet(correct, candVocab, letterIdx * 97 + r * 31 + arr.length);
-            var secName = ADMIN_AZ_SECTIONS[arr.length % ADMIN_AZ_SECTIONS.length];
-            var diff = arr.length % 3 === 0 ? "Easy" : (arr.length % 3 === 1 ? "Moderate" : "Difficult");
-
-            arr.push({
-              id: packId + "_" + arr.length,
-              packId: packId,
-              track: "admin_az",
-              section: secName,
-              diff: diff,
-              stem: qStem,
-              options: packed.options,
-              answer: packed.answer,
-              ttsEn: enTerm + ". " + enMeaning,
-              ttsHi: hiTerm,
-              explain:
-                "Letter " + letter + " · <strong>" + enTerm + "</strong> ↔ <strong>" + hiTerm + "</strong>" +
-                "<br/>• English Meaning: " + enMeaning +
-                "<br/>• Hindi Meaning (हिंदी अर्थ): " + hiTerm
-            });
+            arr.push({ id: packId + "_" + arr.length, packId: packId, track: "admin_az", section: ADMIN_AZ_SECTIONS[arr.length % ADMIN_AZ_SECTIONS.length], diff: arr.length % 3 === 0 ? "Easy" : (arr.length % 3 === 1 ? "Moderate" : "Difficult"), stem: qStem, options: packed.options, answer: packed.answer, ttsEn: enTerm + ". " + enMeaning, ttsHi: hiTerm, explain: "Letter " + letter + " · <strong>" + enTerm + "</strong> ↔ <strong>" + hiTerm + "</strong><br/>• English Meaning: " + enMeaning });
           }
-
           BANKS[packId] = arr;
         }
 
         function buildAllBanks() {
           fillGlossary("trial_glossary", 50, ["Easy"], null, 0);
-          fillGlossary("day1_glossary", 500, ["Easy", "Moderate", "Hard"], null, 100);
-          fillGlossary("day2_glossary", 800, ["Moderate", "Hard"], null, 800);
-          fillGlossary("week1_glossary", 1500, ["Moderate", "Hard"], GLOSSARY_SECTIONS, 2200);
-          fillGlossary("mega2_glossary", 5000, ["Moderate", "Hard"], GLOSSARY_SECTIONS, 6000);
+          fillGlossary("set1_glossary", 500, ["Easy", "Moderate", "Hard"], null, 100);
+          fillGlossary("set2_glossary", 800, ["Moderate", "Hard"], null, 800);
+          fillGlossary("set3_glossary", 1500, ["Moderate", "Hard"], GLOSSARY_SECTIONS, 2200);
+          fillGlossary("mega_glossary", 5000, ["Moderate", "Hard"], GLOSSARY_SECTIONS, 6000);
 
           fillSpelling("trial_spelling", 50, ["Easy"], null, 0);
-          fillSpelling("day1_spelling", 500, ["Easy", "Moderate", "Hard"], null, 100);
-          fillSpelling("day2_spelling", 800, ["Moderate", "Hard"], null, 1200);
-          fillSpelling("week1_spelling", 1500, ["Moderate", "Hard"], SPELLING_SECTIONS, 3200);
-          fillSpelling("mega2_spelling", 5000, ["Moderate", "Hard"], SPELLING_SECTIONS, 7000);
+          fillSpelling("set1_spelling", 500, ["Easy", "Moderate", "Hard"], null, 100);
+          fillSpelling("set2_spelling", 800, ["Moderate", "Hard"], null, 1200);
+          fillSpelling("set3_spelling", 1500, ["Moderate", "Hard"], SPELLING_SECTIONS, 3200);
+          fillSpelling("mega_spelling", 5000, ["Moderate", "Hard"], SPELLING_SECTIONS, 7000);
 
           fillPhrases("trial_phrases", 50, 1500, { easy: 50, mod: 50 });
-          fillPhrases("phrases_500", 500, 0, { easy: 150, mod: 350 });
-          fillPhrases("phrases_1000", 1000, 500, { easy: 300, mod: 700 });
+          fillPhrases("set1_phrases", 500, 0, { easy: 150, mod: 350 });
+          fillPhrases("set2_phrases", 1000, 500, { easy: 300, mod: 700 });
 
           fillAdminTrial50();
           fillAdminVocab5000();
         }
-
         buildAllBanks();
 
-        /* UI Navigation */
         function showTab(tabName) {
           document.querySelectorAll(".tab-pane").forEach(function (el) { el.classList.remove("active"); });
-          var target = document.getElementById("tab-" + tabName);
-          if (target) target.classList.add("active");
-          document.querySelectorAll(".nav-btn").forEach(function (btn) {
-            btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-          });
+          var target = document.getElementById("tab-" + tabName); if (target) target.classList.add("active");
+          document.querySelectorAll(".nav-btn").forEach(function (btn) { btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName); });
           toggleWatermark(tabName === "quiz");
           if (tabName === "performance") renderPerformance();
           if (tabName === "vault") renderVault();
@@ -2106,156 +1293,84 @@
           if (tabName === "desk") renderDesk();
           if (tabName === "share") renderShare();
         }
+        document.querySelectorAll(".nav-btn").forEach(function (btn) { btn.addEventListener("click", function () { showTab(btn.getAttribute("data-tab")); }); });
 
-        document.querySelectorAll(".nav-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () { showTab(btn.getAttribute("data-tab")); });
-        });
-
-        /* Collapsible Comparison Bar */
         function syncCompareUI() {
           document.getElementById("comparePanel").style.display = STATE.hideCompare ? "none" : "block";
           document.getElementById("showComparePill").classList.toggle("show", !!STATE.hideCompare);
         }
-        document.getElementById("hideCompareBtn").addEventListener("click", function () {
-          STATE.hideCompare = true; saveState(); syncCompareUI();
-        });
-        document.getElementById("showComparePill").addEventListener("click", function () {
-          STATE.hideCompare = false; saveState(); syncCompareUI();
-        });
+        document.getElementById("hideCompareBtn").addEventListener("click", function () { STATE.hideCompare = true; saveState(); syncCompareUI(); });
+        document.getElementById("showComparePill").addEventListener("click", function () { STATE.hideCompare = false; saveState(); syncCompareUI(); });
         syncCompareUI();
 
-        /* Modals */
-        function openModal(id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.add("open");
-        }
-        function closeModal(id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.remove("open");
-        }
-        document.querySelectorAll("[data-close]").forEach(function (btn) {
-          btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
-        });
+        function openModal(id) { var el = document.getElementById(id); if (el) el.classList.add("open"); }
+        function closeModal(id) { var el = document.getElementById(id); if (el) el.classList.remove("open"); }
+        document.querySelectorAll("[data-close]").forEach(function (btn) { btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); }); });
         document.getElementById("termsBtn").addEventListener("click", function () { openModal("termsModal"); });
 
-        /* Guest Username & Password Controls */
+        document.getElementById("allInOneBtn").addEventListener("click", function () { openUnlockModal("all_in_one"); });
+
+        /* Guest Account */
         document.getElementById("guestBtn").addEventListener("click", function () {
           document.getElementById("guestUserInput").value = STATE.currentGuest || "";
           document.getElementById("guestPassInput").value = "";
           openModal("guestModal");
         });
-
         document.getElementById("guestRegisterBtn").addEventListener("click", function () {
           var u = document.getElementById("guestUserInput").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
           var p = document.getElementById("guestPassInput").value;
-          if (u.length < 3 || p.length < 4) {
-            toast("Username must be 3+ chars and password 4+ chars.");
-            return;
-          }
-          if (STATE.guestUsers[u]) {
-            toast("Username already taken on this browser. Try Log In.");
-            return;
-          }
+          if (u.length < 3 || p.length < 4) { toast("Username must be 3+ chars and password 4+ chars."); return; }
+          if (STATE.guestUsers[u]) { toast("Username already taken on this browser. Try Log In."); return; }
           STATE.guestUsers[u] = { pass: p, createdAt: new Date().toLocaleString() };
-          STATE.currentGuest = u;
-          recordVisit("@" + u);
-          buildWatermark();
-          renderCatalog();
-          closeModal("guestModal");
+          STATE.currentGuest = u; recordVisit("@" + u); buildWatermark(); renderCatalog(); closeModal("guestModal");
           toast("Guest account @" + u + " created.");
         });
-
         document.getElementById("guestLoginBtn").addEventListener("click", function () {
           var u = document.getElementById("guestUserInput").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
           var p = document.getElementById("guestPassInput").value;
-          if (!STATE.guestUsers[u] || STATE.guestUsers[u].pass !== p) {
-            toast("Invalid guest username or password.");
-            return;
-          }
-          STATE.currentGuest = u;
-          recordVisit("@" + u);
-          buildWatermark();
-          renderCatalog();
-          closeModal("guestModal");
+          if (!STATE.guestUsers[u] || STATE.guestUsers[u].pass !== p) { toast("Invalid guest username or password."); return; }
+          STATE.currentGuest = u; recordVisit("@" + u); buildWatermark(); renderCatalog(); closeModal("guestModal");
           toast("Signed in as @" + u);
         });
-
         document.getElementById("guestLogoutBtn").addEventListener("click", function () {
-          STATE.currentGuest = null;
-          saveState();
-          buildWatermark();
-          renderCatalog();
-          closeModal("guestModal");
+          STATE.currentGuest = null; saveState(); buildWatermark(); renderCatalog(); closeModal("guestModal");
           toast("Switched back to anonymous guest ID.");
         });
 
-        /* Render Gate, Count Verification, Catalog & Public Reviews */
         function renderGateBanner() {
-          var counts = getVoteCounts();
-          var minYes = Number(STATE.cfg.minYes) || 100;
-          var maxNo = Number(STATE.cfg.maxNo);
+          var counts = getVoteCounts(), minYes = Number(STATE.cfg.minYes) || 100, maxNo = Number(STATE.cfg.maxNo);
           if (isNaN(maxNo)) maxNo = 5;
           var cleared = isLaunchGateCleared();
-          var pct = Math.min(100, Math.round((counts.yes / minYes) * 100));
-
-          document.getElementById("gateProgressFill").style.width = pct + "%";
-          document.getElementById("gateMetricsText").textContent =
-            counts.yes + " / " + minYes + " Yes votes · " + counts.no + " No votes (max " + maxNo + ") · " + STATE.visitorLog.length + " unique visits";
-
+          document.getElementById("gateProgressFill").style.width = Math.min(100, Math.round((counts.yes / minYes) * 100)) + "%";
+          document.getElementById("gateMetricsText").textContent = counts.yes + " / " + minYes + " Yes votes · " + counts.no + " No votes (max " + maxNo + ") · " + STATE.visitorLog.length + " unique visits";
           var badge = document.getElementById("gateStatusBadge");
-          if (cleared) {
-            badge.className = "badge ok";
-            badge.textContent = STATE.gateOverride ? "Gate Overridden · Public Unlock On" : "Launch Gate Cleared · Full Catalog Open";
-          } else {
-            badge.className = "badge warn";
-            badge.textContent = "Locked for Public · Free Trials Open";
-          }
-
-          document.getElementById("guestStatusLine").textContent = STATE.currentGuest
-            ? ("Signed in as guest @" + STATE.currentGuest + " · No personal info required.")
-            : ("Anonymous guest (" + STATE.deviceId + ") · Optional username & password available.");
+          badge.className = cleared ? "badge ok" : "badge warn";
+          badge.textContent = cleared ? (STATE.gateOverride ? "Gate Overridden · Public Unlock On" : "Launch Gate Cleared · Full Catalog Open") : "Locked for Public · Free Trials Open";
+          document.getElementById("guestStatusLine").textContent = STATE.currentGuest ? ("Signed in as guest @" + STATE.currentGuest + " · No personal info required.") : ("Anonymous guest (" + STATE.deviceId + ") · Optional username & password available.");
           document.getElementById("guestBtn").textContent = STATE.currentGuest ? ("@" + STATE.currentGuest) : "Guest Login";
         }
 
         function renderCountVerification() {
-          var bar = document.getElementById("countVerificationBar");
-          var badge = document.getElementById("totalVerifiedBadge");
-          var sum = 0;
+          var bar = document.getElementById("countVerificationBar"), badge = document.getElementById("totalVerifiedBadge"), sum = 0;
           bar.innerHTML = PACKS.map(function (p) {
-            var len = (BANKS[p.id] || []).length;
-            sum += len;
+            var len = (BANKS[p.id] || []).length; sum += len;
             return '<span class="count-chip">' + p.short + ": " + len.toLocaleString() + "</span>";
           }).join("");
           badge.textContent = sum.toLocaleString() + " / 22,300 Verified · " + PACKS.length + " Packs";
         }
 
         function packCardHTML(p) {
-          var unlocked = isUnlocked(p.id);
-          var count = (BANKS[p.id] || []).length;
-          var gateCleared = isLaunchGateCleared();
+          var unlocked = isUnlocked(p.id), count = (BANKS[p.id] || []).length, gateCleared = isLaunchGateCleared();
           var actionBtn;
-          if (p.price === 0 || unlocked) {
-            actionBtn = '<button class="btn sm" data-launch="' + p.id + '" type="button">Start Test</button>';
-          } else if (!gateCleared && !STATE.adminAllAccess) {
-            actionBtn = '<button class="btn soft sm" data-unlock="' + p.id + '" type="button">Locked (Beta)</button>';
-          } else {
-            actionBtn = '<button class="btn outline sm" data-unlock="' + p.id + '" type="button">Unlock ₹' + p.price + "</button>";
-          }
+          if (p.price === 0 || unlocked) actionBtn = '<button class="btn sm" data-launch="' + p.id + '" type="button">Start Test</button>';
+          else if (!gateCleared && !STATE.adminAllAccess) actionBtn = '<button class="btn soft sm" data-unlock="' + p.id + '" type="button">Locked (Beta)</button>';
+          else actionBtn = '<button class="btn outline sm" data-unlock="' + p.id + '" type="button">Unlock ₹' + p.price + "</button>";
+          var titleHtml = p.isMega ? '<span class="shiny-star">★</span>' + p.title : p.title;
           return (
-            '<div class="pack-card">' +
-              "<div>" +
-                '<div class="row between">' +
-                  '<span class="badge">' + p.diff + "</span>" +
-                  '<span class="badge ' + (unlocked ? "ok" : "warn") + '">' + (unlocked ? "Unlocked" : (gateCleared ? "Locked" : "Gate Locked")) + "</span>" +
-                "</div>" +
-                '<div class="pack-title">' + p.title + "</div>" +
-                '<p class="pack-desc">' + p.desc + " (" + count.toLocaleString() + " unique items)</p>" +
-              "</div>" +
-              '<div class="row between">' +
-                '<span class="pack-price">' + (p.price === 0 ? "Free" : "₹" + p.price) + "</span>" +
-                actionBtn +
-              "</div>" +
-            "</div>"
+            '<div class="pack-card"><div>' +
+              '<div class="row between"><span class="badge">' + p.diff + '</span><span class="badge ' + (unlocked ? "ok" : "warn") + '">' + (unlocked ? "Unlocked" : (gateCleared ? "Locked" : "Gate Locked")) + "</span></div>" +
+              '<div class="pack-title">' + titleHtml + '</div><p class="pack-desc">' + p.desc + " (" + count.toLocaleString() + " unique items)</p>" +
+            '</div><div class="row between"><span class="pack-price">' + (p.price === 0 ? "Free" : "₹" + p.price) + "</span>" + actionBtn + "</div></div>"
           );
         }
 
@@ -2270,49 +1385,30 @@
           if (!STATE.reviews) STATE.reviews = { glossary: [], spelling: [], phrases: [], admin_az: [] };
           var draftVotes = {};
           TRACK_REVIEW_TARGETS.forEach(function (cfg) {
-            var box = document.getElementById(cfg.elId);
-            if (!box) return;
+            var box = document.getElementById(cfg.elId); if (!box) return;
             var list = STATE.reviews[cfg.track] || [];
             var yesCount = list.filter(function (r) { return r.vote === "yes"; }).length;
             var noCount = list.filter(function (r) { return r.vote === "no"; }).length;
             draftVotes[cfg.track] = "yes";
-
             box.innerHTML =
-              '<div class="row between" style="margin-bottom:8px;">' +
-                '<strong style="font-size:14px;">Public Reviews &amp; Launch Poll · ' + cfg.label + "</strong>" +
-                '<span class="badge">Yes: ' + yesCount + " · No: " + noCount + " (" + list.length + ")</span>" +
-              "</div>" +
-              '<div class="review-prompt">' +
-                "<strong>Launch Readiness Check:</strong> Do you like the free trial experience, and should we launch the full BhashaIQ catalog now? If any improvements are needed, please mention them below." +
-              "</div>" +
+              '<div class="row between" style="margin-bottom:8px;"><strong style="font-size:14px;">Public Reviews &amp; Launch Poll · ' + cfg.label + '</strong><span class="badge">Yes: ' + yesCount + " · No: " + noCount + " (" + list.length + ")</span></div>" +
+              '<div class="review-prompt"><strong>Launch Readiness Check:</strong> Do you like the free trial experience, and should we launch the full BhashaIQ catalog now? If any improvements are needed, please mention them below.</div>' +
               '<div class="row" style="margin-bottom:8px;">' +
                 '<input type="text" data-rev-name="' + cfg.track + '" value="' + escapeHtml(currentActorName()) + '" placeholder="Display name or guest username" style="flex:1;min-width:150px;" />' +
                 '<button class="btn outline sm vote-btn active-yes" data-rev-vote-pick="' + cfg.track + ':yes" type="button">Yes — Ready to Launch</button>' +
                 '<button class="btn outline sm vote-btn" data-rev-vote-pick="' + cfg.track + ':no" type="button">No — Needs Work</button>' +
               "</div>" +
-              '<div class="row">' +
-                '<input type="text" data-rev-text="' + cfg.track + '" placeholder="Share suggestions or improvements needed before launch..." style="flex:1;" />' +
-                '<button class="btn sm" data-rev-post="' + cfg.track + '" type="button">Submit</button>' +
-              "</div>" +
+              '<div class="row"><input type="text" data-rev-text="' + cfg.track + '" placeholder="Share suggestions or improvements needed before launch..." style="flex:1;" /><button class="btn sm" data-rev-post="' + cfg.track + '" type="button">Submit</button></div>' +
               '<div style="margin-top:10px;">' +
-                (list.length
-                  ? list.map(function (r) {
-                      var voteBadge = r.vote === "no"
-                        ? '<span class="badge bad">No</span>'
-                        : '<span class="badge ok">Yes</span>';
-                      return '<div style="padding:7px 0;border-top:1px solid var(--line);font-size:12px;">' +
-                        '<div class="row between"><strong>' + escapeHtml(r.name || "Aspirant") + "</strong><div class=\"row\">" + voteBadge + '<span class="muted">' + escapeHtml(r.at) + "</span></div></div>" +
-                        '<div style="margin-top:3px;">' + escapeHtml(r.text || "Voted without extra comment.") + "</div></div>";
-                    }).join("")
-                  : '<div class="muted" style="font-size:12px;margin-top:6px;">No public feedback yet. Submit your Yes/No vote and suggestions above.</div>') +
+                (list.length ? list.map(function (r) {
+                  var vb = r.vote === "no" ? '<span class="badge bad">No</span>' : '<span class="badge ok">Yes</span>';
+                  return '<div style="padding:7px 0;border-top:1px solid var(--line);font-size:12px;"><div class="row between"><strong>' + escapeHtml(r.name || "Aspirant") + '</strong><div class="row">' + vb + '<span class="muted">' + escapeHtml(r.at) + '</span></div></div><div style="margin-top:3px;">' + escapeHtml(r.text || "Voted without extra comment.") + "</div></div>";
+                }).join("") : '<div class="muted" style="font-size:12px;margin-top:6px;">No public feedback yet. Submit your Yes/No vote and suggestions above.</div>') +
               "</div>";
           });
-
           document.querySelectorAll("[data-rev-vote-pick]").forEach(function (btn) {
             btn.addEventListener("click", function () {
-              var parts = btn.getAttribute("data-rev-vote-pick").split(":");
-              var tr = parts[0];
-              var val = parts[1];
+              var parts = btn.getAttribute("data-rev-vote-pick").split(":"), tr = parts[0], val = parts[1];
               draftVotes[tr] = val;
               document.querySelectorAll('[data-rev-vote-pick^="' + tr + ':"]').forEach(function (b) {
                 var bv = b.getAttribute("data-rev-vote-pick").split(":")[1];
@@ -2321,38 +1417,18 @@
               });
             });
           });
-
           document.querySelectorAll("[data-rev-post]").forEach(function (btn) {
             btn.addEventListener("click", function () {
               var tr = btn.getAttribute("data-rev-post");
               var nameEl = document.querySelector('[data-rev-name="' + tr + '"]');
               var textEl = document.querySelector('[data-rev-text="' + tr + '"]');
               var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : currentActorName();
-              var text = textEl ? textEl.value.trim() : "";
-              var vote = draftVotes[tr] || "yes";
-
-              STATE.reviews[tr].unshift({
-                name: name,
-                vote: vote,
-                text: text,
-                at: new Date().toLocaleDateString()
-              });
-
+              var text = textEl ? textEl.value.trim() : "", vote = draftVotes[tr] || "yes";
+              STATE.reviews[tr].unshift({ name: name, vote: vote, text: text, at: new Date().toLocaleDateString() });
               var logRow = STATE.visitorLog.find(function (v) { return v.user === name; });
-              if (!logRow) {
-                logRow = { user: name, deviceId: STATE.deviceId, visits: 1, vote: vote, lastTrack: tr, suggestion: text, lastSeen: new Date().toLocaleString() };
-                STATE.visitorLog.unshift(logRow);
-              } else {
-                logRow.vote = vote;
-                logRow.lastTrack = tr;
-                if (text) logRow.suggestion = text;
-                logRow.lastSeen = new Date().toLocaleString();
-              }
-
-              saveState();
-              renderGateBanner();
-              renderCatalog();
-              toast("Feedback recorded (" + vote.toUpperCase() + ").");
+              if (!logRow) STATE.visitorLog.unshift({ user: name, deviceId: STATE.deviceId, visits: 1, vote: vote, lastTrack: tr, suggestion: text, lastSeen: new Date().toLocaleString() });
+              else { logRow.vote = vote; logRow.lastTrack = tr; if (text) logRow.suggestion = text; logRow.lastSeen = new Date().toLocaleString(); }
+              saveState(); renderCatalog(); toast("Feedback recorded (" + vote.toUpperCase() + ").");
             });
           });
         }
@@ -2360,94 +1436,54 @@
         function renderCatalog() {
           renderGateBanner();
           document.getElementById("adminNavBadge").classList.toggle("show", !!STATE.adminAllAccess);
+          document.getElementById("allInOneBtn").textContent = STATE.unlocked.all_in_one || STATE.adminAllAccess ? "Unlocked ✓" : "Unlock All-in-One";
           document.getElementById("glossaryGrid").innerHTML = PACKS.filter(function (p) { return p.track === "glossary"; }).map(packCardHTML).join("");
           document.getElementById("spellingGrid").innerHTML = PACKS.filter(function (p) { return p.track === "spelling"; }).map(packCardHTML).join("");
           document.getElementById("phrasesGrid").innerHTML = PACKS.filter(function (p) { return p.track === "phrases"; }).map(packCardHTML).join("");
           document.getElementById("adminAzGrid").innerHTML = PACKS.filter(function (p) { return p.track === "admin_az"; }).map(packCardHTML).join("");
-
-          document.querySelectorAll("[data-launch]").forEach(function (btn) {
-            btn.addEventListener("click", function () { openLaunchModal(btn.getAttribute("data-launch")); });
-          });
-          document.querySelectorAll("[data-unlock]").forEach(function (btn) {
-            btn.addEventListener("click", function () { openUnlockModal(btn.getAttribute("data-unlock")); });
-          });
-
+          document.querySelectorAll("[data-launch]").forEach(function (btn) { btn.addEventListener("click", function () { openLaunchModal(btn.getAttribute("data-launch")); }); });
+          document.querySelectorAll("[data-unlock]").forEach(function (btn) { btn.addEventListener("click", function () { openUnlockModal(btn.getAttribute("data-unlock")); }); });
           renderAllTrackReviews();
         }
 
-        /* Launch & Quiz Engine */
-        var pendingLaunchPack = null;
+        /* Quiz Engine */
+        var pendingLaunchPack = null, QUIZ = null, timerInterval = null;
         function openLaunchModal(packId) {
-          var p = getPack(packId);
-          if (!p) return;
+          var p = getPack(packId); if (!p) return;
           pendingLaunchPack = p;
           document.getElementById("launchPackTitle").textContent = p.title;
           document.getElementById("launchPackMeta").textContent = p.diff + " · " + (BANKS[p.id] || []).length.toLocaleString() + " items";
-          var secs = (p.id === "week1_glossary" || p.id === "mega2_glossary")
-            ? GLOSSARY_SECTIONS
-            : (p.id === "week1_spelling" || p.id === "mega2_spelling")
-              ? SPELLING_SECTIONS
-              : (p.id === "phrases_500" || p.id === "phrases_1000" || p.id === "trial_phrases")
-                ? PHRASE_SECTIONS
-                : (p.id === "admin_vocab_5000" || p.id === "trial_admin_az") ? ADMIN_AZ_SECTIONS : [];
-          var wrap = document.getElementById("launchSecWrap");
-          var sel = document.getElementById("launchSecSel");
-          if (secs.length) {
-            wrap.style.display = "block";
-            sel.innerHTML = '<option value="all">All Sections</option>' + secs.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
-          } else {
-            wrap.style.display = "none";
-          }
+          var secs = (p.id === "set3_glossary" || p.id === "mega_glossary") ? GLOSSARY_SECTIONS
+            : (p.id === "set3_spelling" || p.id === "mega_spelling") ? SPELLING_SECTIONS
+            : (p.track === "phrases") ? PHRASE_SECTIONS
+            : (p.track === "admin_az") ? ADMIN_AZ_SECTIONS : [];
+          var wrap = document.getElementById("launchSecWrap"), sel = document.getElementById("launchSecSel");
+          if (secs.length) { wrap.style.display = "block"; sel.innerHTML = '<option value="all">All Sections</option>' + secs.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join(""); }
+          else wrap.style.display = "none";
           openModal("launchModal");
         }
-
-        var QUIZ = null;
-        var timerInterval = null;
-
         function startQuiz(packId, countChoice, secFilter, negMark) {
-          var p = getPack(packId);
-          if (!p) return;
+          var p = getPack(packId); if (!p) return;
           var pool = (BANKS[packId] || []).slice();
-          if ((packId === "week1_glossary" || packId === "mega2_glossary" || packId === "week1_spelling" || packId === "mega2_spelling" || packId === "phrases_500" || packId === "phrases_1000" || packId === "trial_phrases" || packId === "admin_vocab_5000" || packId === "trial_admin_az") && secFilter && secFilter !== "all") {
-            pool = pool.filter(function (q) { return q.section === secFilter; });
-          }
+          if (secFilter && secFilter !== "all") pool = pool.filter(function (q) { return q.section === secFilter; });
           var total = countChoice === "all" ? pool.length : Math.min(pool.length, parseInt(countChoice, 10) || 25);
           var items = pool.slice(0, total);
-          QUIZ = {
-            pack: p,
-            items: items,
-            answers: new Array(items.length).fill(null),
-            review: new Array(items.length).fill(false),
-            idx: 0,
-            negMark: parseFloat(negMark) || 0,
-            secsLeft: items.length * 45,
-            startedAt: Date.now()
-          };
+          QUIZ = { pack: p, items: items, answers: new Array(items.length).fill(null), review: new Array(items.length).fill(false), idx: 0, negMark: parseFloat(negMark) || 0, secsLeft: items.length * 45 };
           clearInterval(timerInterval);
           timerInterval = setInterval(function () {
-            if (!QUIZ) return;
-            QUIZ.secsLeft--;
-            if (QUIZ.secsLeft <= 0) {
-              clearInterval(timerInterval);
-              submitQuiz();
-              return;
-            }
+            if (!QUIZ) return; QUIZ.secsLeft--;
+            if (QUIZ.secsLeft <= 0) { clearInterval(timerInterval); submitQuiz(); return; }
             updateTimerDisplay();
           }, 1000);
           document.getElementById("quizTitle").textContent = p.title;
           document.getElementById("soundToggleBtn").textContent = "Sound: " + (STATE.soundOn ? "On" : "Off");
-          updateTimerDisplay();
-          showTab("quiz");
-          renderQuizQuestion();
+          updateTimerDisplay(); showTab("quiz"); renderQuizQuestion();
         }
-
         function updateTimerDisplay() {
           if (!QUIZ) return;
-          var m = Math.floor(QUIZ.secsLeft / 60);
-          var s = QUIZ.secsLeft % 60;
+          var m = Math.floor(QUIZ.secsLeft / 60), s = QUIZ.secsLeft % 60;
           document.getElementById("quizTimer").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
         }
-
         function renderQuizQuestion() {
           if (!QUIZ) return;
           var q = QUIZ.items[QUIZ.idx];
@@ -2455,122 +1491,55 @@
           document.getElementById("quizSectionBadge").textContent = q.section;
           document.getElementById("quizDiffBadge").textContent = q.diff;
           document.getElementById("quizStem").textContent = q.stem;
-
-          var chosen = QUIZ.answers[QUIZ.idx];
-          var letters = ["A", "B", "C", "D"];
+          var chosen = QUIZ.answers[QUIZ.idx], letters = ["A", "B", "C", "D"];
           document.getElementById("quizOptions").innerHTML = q.options.map(function (opt, i) {
-            var cls = "opt-btn";
-            if (chosen !== null) {
-              if (i === q.answer) cls += " correct";
-              else if (i === chosen) cls += " wrong";
-            }
-            return (
-              '<button class="' + cls + '" data-opt="' + i + '" type="button" ' + (chosen !== null ? "disabled" : "") + ">" +
-                '<span class="opt-key">' + letters[i] + "</span>" +
-                "<span>" + opt + "</span>" +
-              "</button>"
-            );
+            var cls = "opt-btn"; if (chosen !== null) { if (i === q.answer) cls += " correct"; else if (i === chosen) cls += " wrong"; }
+            return '<button class="' + cls + '" data-opt="' + i + '" type="button" ' + (chosen !== null ? "disabled" : "") + '><span class="opt-key">' + letters[i] + "</span><span>" + opt + "</span></button>";
           }).join("");
-
           document.querySelectorAll("[data-opt]").forEach(function (btn) {
             btn.addEventListener("click", function () {
               if (!QUIZ || QUIZ.answers[QUIZ.idx] !== null) return;
               var pick = parseInt(btn.getAttribute("data-opt"), 10);
               QUIZ.answers[QUIZ.idx] = pick;
-              var ok = pick === q.answer;
-              playChime(ok);
-              speakText(ok ? "Correct" : "Incorrect", "en-IN", true);
-              renderQuizQuestion();
+              var ok = pick === q.answer; playChime(ok); speakText(ok ? "Correct" : "Incorrect", "en-IN", true); renderQuizQuestion();
             });
           });
-
           var ex = document.getElementById("quizExplain");
-          if (chosen !== null) {
-            ex.style.display = "block";
-            ex.innerHTML = "<strong>" + (chosen === q.answer ? "✓ Correct! " : "✕ Incorrect. ") + "</strong>" + q.explain;
-          } else {
-            ex.style.display = "none";
-          }
-
-          var isBm = STATE.bookmarks.some(function (b) { return b.id === q.id; });
-          document.getElementById("bookmarkBtn").textContent = isBm ? "★ Bookmarked" : "☆ Bookmark";
+          if (chosen !== null) { ex.style.display = "block"; ex.innerHTML = "<strong>" + (chosen === q.answer ? "✓ Correct! " : "✕ Incorrect. ") + "</strong>" + q.explain; }
+          else ex.style.display = "none";
+          document.getElementById("bookmarkBtn").textContent = STATE.bookmarks.some(function (b) { return b.id === q.id; }) ? "★ Bookmarked" : "☆ Bookmark";
           document.getElementById("reviewBtn").textContent = QUIZ.review[QUIZ.idx] ? "⚑ Marked" : "⚑ Mark for Review";
-
           document.getElementById("quizNavGrid").innerHTML = QUIZ.items.map(function (it, i) {
-            var c = "qnum";
-            if (i === QUIZ.idx) c += " current";
-            if (QUIZ.review[i]) c += " review";
-            else if (QUIZ.answers[i] !== null) c += (QUIZ.answers[i] === it.answer ? " correct" : " wrong");
+            var c = "qnum"; if (i === QUIZ.idx) c += " current";
+            if (QUIZ.review[i]) c += " review"; else if (QUIZ.answers[i] !== null) c += (QUIZ.answers[i] === it.answer ? " correct" : " wrong");
             return '<button class="' + c + '" data-qjump="' + i + '" type="button">' + (i + 1) + "</button>";
           }).join("");
-
-          document.querySelectorAll("[data-qjump]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              QUIZ.idx = parseInt(btn.getAttribute("data-qjump"), 10);
-              renderQuizQuestion();
-            });
-          });
+          document.querySelectorAll("[data-qjump]").forEach(function (btn) { btn.addEventListener("click", function () { QUIZ.idx = parseInt(btn.getAttribute("data-qjump"), 10); renderQuizQuestion(); }); });
         }
-
         document.getElementById("confirmLaunchBtn").addEventListener("click", function () {
-          if (!pendingLaunchPack) return;
-          closeModal("launchModal");
-          startQuiz(
-            pendingLaunchPack.id,
-            document.getElementById("launchCountSel").value,
-            document.getElementById("launchSecSel").value,
-            document.getElementById("launchNegSel").value
-          );
+          if (!pendingLaunchPack) return; closeModal("launchModal");
+          startQuiz(pendingLaunchPack.id, document.getElementById("launchCountSel").value, document.getElementById("launchSecSel").value, document.getElementById("launchNegSel").value);
         });
-        document.getElementById("soundToggleBtn").addEventListener("click", function () {
-          STATE.soundOn = !STATE.soundOn; saveState();
-          this.textContent = "Sound: " + (STATE.soundOn ? "On" : "Off");
-        });
-        document.getElementById("speakEnBtn").addEventListener("click", function () {
-          if (!QUIZ) return;
-          var q = QUIZ.items[QUIZ.idx];
-          speakText(q.ttsEn || q.stem, "en-IN", false);
-        });
-        document.getElementById("speakHiBtn").addEventListener("click", function () {
-          if (!QUIZ) return;
-          var q = QUIZ.items[QUIZ.idx];
-          speakText(q.ttsHi || q.explain, "hi-IN", false);
-        });
-        document.getElementById("prevQBtn").addEventListener("click", function () {
-          if (QUIZ && QUIZ.idx > 0) { QUIZ.idx--; renderQuizQuestion(); }
-        });
-        document.getElementById("nextQBtn").addEventListener("click", function () {
-          if (QUIZ && QUIZ.idx < QUIZ.items.length - 1) { QUIZ.idx++; renderQuizQuestion(); }
-        });
+        document.getElementById("soundToggleBtn").addEventListener("click", function () { STATE.soundOn = !STATE.soundOn; saveState(); this.textContent = "Sound: " + (STATE.soundOn ? "On" : "Off"); });
+        document.getElementById("speakEnBtn").addEventListener("click", function () { if (QUIZ) speakText(QUIZ.items[QUIZ.idx].ttsEn || QUIZ.items[QUIZ.idx].stem, "en-IN", false); });
+        document.getElementById("speakHiBtn").addEventListener("click", function () { if (QUIZ) speakText(QUIZ.items[QUIZ.idx].ttsHi || QUIZ.items[QUIZ.idx].explain, "hi-IN", false); });
+        document.getElementById("prevQBtn").addEventListener("click", function () { if (QUIZ && QUIZ.idx > 0) { QUIZ.idx--; renderQuizQuestion(); } });
+        document.getElementById("nextQBtn").addEventListener("click", function () { if (QUIZ && QUIZ.idx < QUIZ.items.length - 1) { QUIZ.idx++; renderQuizQuestion(); } });
         document.getElementById("bookmarkBtn").addEventListener("click", function () {
-          if (!QUIZ) return;
-          var q = QUIZ.items[QUIZ.idx];
-          var pos = STATE.bookmarks.findIndex(function (b) { return b.id === q.id; });
-          if (pos >= 0) STATE.bookmarks.splice(pos, 1);
-          else STATE.bookmarks.unshift({ id: q.id, stem: q.stem, explain: q.explain, section: q.section });
-          saveState();
-          renderQuizQuestion();
+          if (!QUIZ) return; var q = QUIZ.items[QUIZ.idx], pos = STATE.bookmarks.findIndex(function (b) { return b.id === q.id; });
+          if (pos >= 0) STATE.bookmarks.splice(pos, 1); else STATE.bookmarks.unshift({ id: q.id, stem: q.stem, explain: q.explain, section: q.section });
+          saveState(); renderQuizQuestion();
         });
-        document.getElementById("reviewBtn").addEventListener("click", function () {
-          if (!QUIZ) return;
-          QUIZ.review[QUIZ.idx] = !QUIZ.review[QUIZ.idx];
-          renderQuizQuestion();
-        });
+        document.getElementById("reviewBtn").addEventListener("click", function () { if (QUIZ) { QUIZ.review[QUIZ.idx] = !QUIZ.review[QUIZ.idx]; renderQuizQuestion(); } });
         document.getElementById("sendReportBtn").addEventListener("click", function () {
-          if (!QUIZ) return;
-          var txt = document.getElementById("reportInput").value.trim();
+          if (!QUIZ) return; var txt = document.getElementById("reportInput").value.trim();
           if (!txt) { toast("Write a brief issue description first."); return; }
           STATE.desk.unshift({ at: new Date().toLocaleString(), msg: "[Q Report · " + QUIZ.pack.short + "] " + txt });
-          saveState();
-          document.getElementById("reportInput").value = "";
-          toast("Report saved to Desk.");
+          saveState(); document.getElementById("reportInput").value = ""; toast("Report saved to Desk.");
         });
-
         function submitQuiz() {
-          if (!QUIZ) return;
-          clearInterval(timerInterval);
-          var right = 0, wrong = 0, skipped = 0;
-          var secMap = {};
+          if (!QUIZ) return; clearInterval(timerInterval);
+          var right = 0, wrong = 0, skipped = 0, secMap = {};
           QUIZ.items.forEach(function (q, i) {
             if (!secMap[q.section]) secMap[q.section] = { right: 0, wrong: 0, total: 0 };
             secMap[q.section].total++;
@@ -2578,75 +1547,50 @@
             else if (QUIZ.answers[i] === q.answer) { right++; secMap[q.section].right++; }
             else { wrong++; secMap[q.section].wrong++; }
           });
-          var score = Math.max(0, +(right - wrong * QUIZ.negMark).toFixed(2));
-          var acc = (right + wrong) > 0 ? Math.round((right / (right + wrong)) * 100) : 0;
-          STATE.history.unshift({
-            packId: QUIZ.pack.id,
-            title: QUIZ.pack.title,
-            right: right,
-            wrong: wrong,
-            skipped: skipped,
-            total: QUIZ.items.length,
-            score: score,
-            acc: acc,
-            at: new Date().toLocaleString()
-          });
+          var score = Math.max(0, +(right - wrong * QUIZ.negMark).toFixed(2)), acc = (right + wrong) > 0 ? Math.round((right / (right + wrong)) * 100) : 0;
+          STATE.history.unshift({ packId: QUIZ.pack.id, title: QUIZ.pack.title, right: right, wrong: wrong, skipped: skipped, total: QUIZ.items.length, score: score, acc: acc, at: new Date().toLocaleString() });
           saveState();
-
           document.getElementById("resultStats").innerHTML =
             '<div class="stat-card"><div class="stat-val">' + score + '</div><div class="stat-lbl">Score</div></div>' +
             '<div class="stat-card"><div class="stat-val">' + right + '</div><div class="stat-lbl">Correct</div></div>' +
             '<div class="stat-card"><div class="stat-val">' + wrong + '</div><div class="stat-lbl">Wrong</div></div>' +
             '<div class="stat-card"><div class="stat-val">' + acc + '%</div><div class="stat-lbl">Accuracy</div></div>';
-
           document.getElementById("sectionBreakdown").innerHTML = Object.keys(secMap).map(function (sec) {
             var s = secMap[sec];
-            return '<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-              "<strong>" + sec + "</strong>" +
-              "<span>" + s.right + " / " + s.total + " correct (" + s.wrong + " wrong)</span></div>";
+            return '<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;"><strong>' + sec + "</strong><span>" + s.right + " / " + s.total + " correct (" + s.wrong + " wrong)</span></div>";
           }).join("");
-
-          QUIZ = null;
-          showTab("results");
+          QUIZ = null; showTab("results");
         }
-
         document.getElementById("submitTestBtn").addEventListener("click", submitQuiz);
         document.getElementById("backToCatalogBtn").addEventListener("click", function () { showTab("catalog"); });
 
-        /* Unlock / UPI + WhatsApp Flow */
+        /* Unlock / UPI + Telegram Flow */
         var activeUnlockPack = null;
+        function buildUtrMessage(utr) {
+          return "Hi Abhisar, I paid ₹" + activeUnlockPack.price + " for " + activeUnlockPack.title + ".\nUTR: " + utr + "\nUser: " + currentActorName() + "\nPlease share my unlock code.";
+        }
         function openUnlockModal(packId) {
-          var p = getPack(packId);
-          if (!p) return;
+          var p = getPack(packId); if (!p) return;
           activeUnlockPack = p;
           var gateCleared = isLaunchGateCleared();
           document.getElementById("unlockPackTitle").textContent = "Unlock " + p.title;
-          document.getElementById("unlockPackPrice").textContent = "One-time fee: ₹" + p.price + " · Code option available below";
+          document.getElementById("unlockPackPrice").textContent = "One-time fee: ₹" + p.price + " · Telegram verification (@" + STATE.cfg.tg + ")";
           document.getElementById("unlockGateNotice").style.display = (!gateCleared && !STATE.adminAllAccess) ? "block" : "none";
           document.getElementById("upiIdDisplay").textContent = STATE.cfg.upi;
-          document.getElementById("utrInput").value = "";
-          document.getElementById("unlockCodeInput").value = "";
-          openModal("unlockModal");
-          tryAutoFillUtr();
+          document.getElementById("upiPayLink").href = "upi://pay?pa=" + encodeURIComponent(STATE.cfg.upi) + "&pn=BhashaIQ&am=" + encodeURIComponent(p.price) + "&cu=INR&tn=" + encodeURIComponent(p.short);
+          document.getElementById("utrInput").value = ""; document.getElementById("unlockCodeInput").value = "";
+          openModal("unlockModal"); tryAutoFillUtr();
         }
-
         function tryAutoFillUtr() {
           try {
             if (!navigator.clipboard || !navigator.clipboard.readText) return;
             navigator.clipboard.readText().then(function (txt) {
               var m = String(txt || "").match(/\b\d{12}\b/);
-              if (m && document.getElementById("unlockModal").classList.contains("open")) {
-                document.getElementById("utrInput").value = m[0];
-                toast("12-digit UTR auto-filled from clipboard.");
-              }
+              if (m && document.getElementById("unlockModal").classList.contains("open")) { document.getElementById("utrInput").value = m[0]; toast("12-digit UTR auto-filled from clipboard."); }
             }).catch(function () {});
           } catch (e) {}
         }
-
-        document.getElementById("copyUpiBtn").addEventListener("click", function () {
-          copyTextSafe(STATE.cfg.upi, "UPI ID copied: " + STATE.cfg.upi);
-        });
-
+        document.getElementById("copyUpiBtn").addEventListener("click", function () { copyTextSafe(STATE.cfg.upi, "UPI ID copied: " + STATE.cfg.upi); });
         document.getElementById("pasteUtrBtn").addEventListener("click", function () {
           try {
             if (navigator.clipboard && navigator.clipboard.readText) {
@@ -2654,302 +1598,168 @@
                 var m = String(txt || "").match(/\b\d{12}\b/);
                 document.getElementById("utrInput").value = m ? m[0] : String(txt || "").replace(/\D/g, "").slice(0, 12);
               }).catch(function () { toast("Clipboard permission blocked. Paste manually."); });
-            } else {
-              toast("Clipboard paste unavailable. Type UTR manually.");
-            }
+            } else toast("Clipboard paste unavailable. Type UTR manually.");
           } catch (e) {}
         });
-
         function guardPublicGateOrAdmin() {
           if (STATE.adminAllAccess || isLaunchGateCleared()) return true;
-          toast("Paid packs remain locked until 100 Yes votes are reached.");
-          return false;
+          toast("Paid packs remain locked until 100 Yes votes are reached."); return false;
         }
-
-        document.getElementById("sendUtrWaBtn").addEventListener("click", function () {
+        document.getElementById("copyUtrSummaryBtn").addEventListener("click", function () {
           if (!activeUnlockPack) return;
-          if (!guardPublicGateOrAdmin()) return;
+          var utr = document.getElementById("utrInput").value.replace(/\D/g, "");
+          if (utr.length !== 12) { toast("Enter a valid 12-digit UTR first."); return; }
+          copyTextSafe(buildUtrMessage(utr), "UTR summary copied! Paste in Telegram if needed.");
+        });
+        document.getElementById("sendUtrTgBtn").addEventListener("click", function () {
+          if (!activeUnlockPack || !guardPublicGateOrAdmin()) return;
           var utr = document.getElementById("utrInput").value.replace(/\D/g, "");
           if (utr.length !== 12) { toast("Please enter a valid 12-digit UTR."); return; }
-          STATE.payments.unshift({
-            packId: activeUnlockPack.id,
-            title: activeUnlockPack.title,
-            price: activeUnlockPack.price,
-            utr: utr,
-            status: "Pending Verification",
-            at: new Date().toLocaleString()
-          });
+          STATE.payments.unshift({ packId: activeUnlockPack.id, title: activeUnlockPack.title, price: activeUnlockPack.price, utr: utr, user: currentActorName(), status: "Pending Verification", at: new Date().toLocaleString() });
           saveState();
-          var msg = "Hi Abhisar, I paid ₹" + activeUnlockPack.price + " for " + activeUnlockPack.title + ".\nUTR: " + utr + "\nUser: " + currentActorName() + "\nPlease share my unlock code.";
-          window.open("https://wa.me/" + STATE.cfg.wa.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-          toast("Logged in My Payments. Opening WhatsApp...");
+          var tgUser = String(STATE.cfg.tg || "bhashaiq_abhisargodara").replace(/^@/, "");
+          window.open("https://t.me/" + tgUser + "?text=" + encodeURIComponent(buildUtrMessage(utr)), "_blank", "noopener");
+          toast("Logged in My Payments. Opening Telegram...");
           closeModal("unlockModal");
         });
-
         document.getElementById("applyCodeBtn").addEventListener("click", function () {
-          if (!activeUnlockPack) return;
-          if (!guardPublicGateOrAdmin()) return;
+          if (!activeUnlockPack || !guardPublicGateOrAdmin()) return;
           var code = document.getElementById("unlockCodeInput").value.trim().toUpperCase();
-          if (activeUnlockPack.code && code === activeUnlockPack.code) {
-            STATE.unlocked[activeUnlockPack.id] = true;
-            saveState();
-            renderCatalog();
-            closeModal("unlockModal");
+          if (code === ALL_IN_ONE_PACK.code) {
+            STATE.unlocked.all_in_one = true; saveState(); renderCatalog(); closeModal("unlockModal");
+            toast("All-in-One Access unlocked across all 4 tracks!");
+          } else if (activeUnlockPack.code && code === activeUnlockPack.code) {
+            STATE.unlocked[activeUnlockPack.id] = true; saveState(); renderCatalog(); closeModal("unlockModal");
             toast(activeUnlockPack.short + " unlocked successfully!");
-          } else {
-            toast("Invalid unlock code for this pack.");
-          }
+          } else toast("Invalid unlock code for this pack.");
         });
 
         /* Other Tabs */
         function renderPerformance() {
-          var totalTests = STATE.history.length;
-          var avgAcc = totalTests ? Math.round(STATE.history.reduce(function (a, h) { return a + h.acc; }, 0) / totalTests) : 0;
-          document.getElementById("perfSummary").innerHTML =
-            '<div class="stat-card"><div class="stat-val">' + totalTests + '</div><div class="stat-lbl">Tests Taken</div></div>' +
-            '<div class="stat-card"><div class="stat-val">' + avgAcc + '%</div><div class="stat-lbl">Avg Accuracy</div></div>';
-          document.getElementById("perfHistory").innerHTML = totalTests
-            ? STATE.history.map(function (h) {
-                return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-                  "<div><strong>" + h.title + '</strong><div class="muted" style="font-size:11px;">' + h.at + "</div></div>" +
-                  '<span class="badge">' + h.score + " pts · " + h.acc + "%</span></div>";
-              }).join("")
-            : '<p class="muted" style="font-size:13px;">No completed tests yet.</p>';
+          var totalTests = STATE.history.length, avgAcc = totalTests ? Math.round(STATE.history.reduce(function (a, h) { return a + h.acc; }, 0) / totalTests) : 0;
+          document.getElementById("perfSummary").innerHTML = '<div class="stat-card"><div class="stat-val">' + totalTests + '</div><div class="stat-lbl">Tests Taken</div></div><div class="stat-card"><div class="stat-val">' + avgAcc + '%</div><div class="stat-lbl">Avg Accuracy</div></div>';
+          document.getElementById("perfHistory").innerHTML = totalTests ? STATE.history.map(function (h) {
+            return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><div><strong>' + h.title + '</strong><div class="muted" style="font-size:11px;">' + h.at + '</div></div><span class="badge">' + h.score + " pts · " + h.acc + "%</span></div>";
+          }).join("") : '<p class="muted" style="font-size:13px;">No completed tests yet.</p>';
         }
-
         function renderVault() {
-          document.getElementById("vaultList").innerHTML = STATE.bookmarks.length
-            ? STATE.bookmarks.map(function (b, i) {
-                return '<div style="padding:10px 0;border-bottom:1px solid var(--line);">' +
-                  '<div class="row between"><span class="badge">' + b.section + '</span><button class="btn soft sm" data-unbm="' + i + '" type="button">Remove</button></div>' +
-                  '<div style="font-weight:700;margin:6px 0 4px;">' + b.stem + '</div>' +
-                  '<div class="muted" style="font-size:12px;">' + b.explain + "</div></div>";
-              }).join("")
-            : '<p class="muted" style="font-size:13px;">No bookmarked questions yet.</p>';
-          document.querySelectorAll("[data-unbm]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              STATE.bookmarks.splice(parseInt(btn.getAttribute("data-unbm"), 10), 1);
-              saveState(); renderVault();
-            });
-          });
+          document.getElementById("vaultList").innerHTML = STATE.bookmarks.length ? STATE.bookmarks.map(function (b, i) {
+            return '<div style="padding:10px 0;border-bottom:1px solid var(--line);"><div class="row between"><span class="badge">' + b.section + '</span><button class="btn soft sm" data-unbm="' + i + '" type="button">Remove</button></div><div style="font-weight:700;margin:6px 0 4px;">' + b.stem + '</div><div class="muted" style="font-size:12px;">' + b.explain + "</div></div>";
+          }).join("") : '<p class="muted" style="font-size:13px;">No bookmarked questions yet.</p>';
+          document.querySelectorAll("[data-unbm]").forEach(function (btn) { btn.addEventListener("click", function () { STATE.bookmarks.splice(parseInt(btn.getAttribute("data-unbm"), 10), 1); saveState(); renderVault(); }); });
         }
-
         function renderLeaderboard() {
           var myAvg = STATE.history.length ? Math.round(STATE.history.reduce(function (a, h) { return a + h.acc; }, 0) / STATE.history.length) : 0;
-          var rows = [
-            { name: "Abhisar Godara (Creator)", acc: 94 },
-            { name: "R. Sharma — SSC CHT", acc: 89 },
-            { name: "P. Verma — Rajbhasha", acc: 86 },
-            { name: "You (" + currentActorName() + ")", acc: myAvg }
-          ].sort(function (a, b) { return b.acc - a.acc; });
+          var rows = [{ name: "Abhisar Godara (Creator)", acc: 94 }, { name: "R. Sharma — SSC CHT", acc: 89 }, { name: "P. Verma — Rajbhasha", acc: 86 }, { name: "You (" + currentActorName() + ")", acc: myAvg }].sort(function (a, b) { return b.acc - a.acc; });
           document.getElementById("leaderboardList").innerHTML = rows.map(function (r, idx) {
-            return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-              "<strong>#" + (idx + 1) + " · " + escapeHtml(r.name) + '</strong><span class="badge ok">' + r.acc + "%</span></div>";
+            return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><strong>#' + (idx + 1) + " · " + escapeHtml(r.name) + '</strong><span class="badge ok">' + r.acc + "%</span></div>";
           }).join("");
         }
-
         function renderPayments() {
-          document.getElementById("paymentsList").innerHTML = STATE.payments.length
-            ? STATE.payments.map(function (p) {
-                return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-                  "<div><strong>" + p.title + " (₹" + p.price + ')</strong><div class="muted" style="font-size:11px;">UTR: ' + p.utr + " · " + p.at + "</div></div>" +
-                  '<span class="badge warn">' + p.status + "</span></div>";
-              }).join("")
-            : '<p class="muted" style="font-size:13px;">No payment verification entries yet.</p>';
+          document.getElementById("paymentsList").innerHTML = STATE.payments.length ? STATE.payments.map(function (p) {
+            return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><div><strong>' + p.title + " (₹" + p.price + ')</strong><div class="muted" style="font-size:11px;">UTR: ' + p.utr + " · " + escapeHtml(p.user || "") + " · " + p.at + '</div></div><span class="badge warn">' + p.status + "</span></div>";
+          }).join("") : '<p class="muted" style="font-size:13px;">No payment verification entries yet.</p>';
         }
-
         function renderDesk() {
-          document.getElementById("deskList").innerHTML = STATE.desk.length
-            ? STATE.desk.map(function (d) {
-                return '<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-                  '<div class="muted" style="font-size:11px;">' + d.at + "</div><div>" + escapeHtml(d.msg) + "</div></div>";
-              }).join("")
-            : '<p class="muted" style="font-size:13px;">No notes submitted yet.</p>';
+          document.getElementById("deskList").innerHTML = STATE.desk.length ? STATE.desk.map(function (d) {
+            return '<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;"><div class="muted" style="font-size:11px;">' + d.at + "</div><div>" + escapeHtml(d.msg) + "</div></div>";
+          }).join("") : '<p class="muted" style="font-size:13px;">No notes submitted yet.</p>';
         }
         document.getElementById("deskSubmitBtn").addEventListener("click", function () {
-          var txt = document.getElementById("deskInput").value.trim();
-          if (!txt) { toast("Write a message first."); return; }
+          var txt = document.getElementById("deskInput").value.trim(); if (!txt) { toast("Write a message first."); return; }
           STATE.desk.unshift({ at: new Date().toLocaleString(), msg: "[" + currentActorName() + "] " + txt });
-          saveState();
-          document.getElementById("deskInput").value = "";
-          renderDesk();
-          toast("Note saved.");
+          saveState(); document.getElementById("deskInput").value = ""; renderDesk(); toast("Note saved.");
         });
-
         function renderShare() {
           var url = STATE.cfg.url || "https://godaraabhisar-arch.github.io/BhashaIQ-/";
           document.getElementById("shareUrlBox").value = url;
-          document.getElementById("whatsappShareLink").href =
-            "https://wa.me/?text=" + encodeURIComponent("Practice SSC CHT Administrative Glossary, Spelling Errors, Bilingual Phrases & Admin Vocab A–Z offline with BhashaIQ: " + url);
+          document.getElementById("telegramShareLink").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("Practice SSC CHT Administrative Glossary, Spelling Errors, Bilingual Phrases & Admin Vocab A–Z offline with BhashaIQ:");
         }
-        document.getElementById("copyShareBtn").addEventListener("click", function () {
-          copyTextSafe(document.getElementById("shareUrlBox").value, "Share link copied.");
-        });
+        document.getElementById("copyShareBtn").addEventListener("click", function () { copyTextSafe(document.getElementById("shareUrlBox").value, "Share link copied."); });
 
-        /* JSON Backup / Restore */
         document.getElementById("exportJsonBtn").addEventListener("click", function () {
           try {
             var blob = new Blob([JSON.stringify(STATE, null, 2)], { type: "application/json" });
-            var a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "bhashaiq_backup_" + STATE.deviceId + ".json";
-            a.click();
+            var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "bhashaiq_backup_" + STATE.deviceId + ".json"; a.click();
           } catch (e) { toast("Export failed."); }
         });
         document.getElementById("importJsonInput").addEventListener("change", function (ev) {
-          var file = ev.target.files && ev.target.files[0];
-          if (!file) return;
+          var file = ev.target.files && ev.target.files[0]; if (!file) return;
           var reader = new FileReader();
           reader.onload = function () {
-            try {
-              var data = JSON.parse(reader.result);
-              safeSet(STORAGE_KEY, JSON.stringify(data));
-              STATE = loadState();
-              renderCatalog(); syncCompareUI();
-              toast("Backup restored!");
-            } catch (e) { toast("Invalid JSON file."); }
+            try { var data = JSON.parse(reader.result); safeSet(STORAGE_KEY, JSON.stringify(data)); STATE = loadState(); renderCatalog(); syncCompareUI(); toast("Backup restored!"); }
+            catch (e) { toast("Invalid JSON file."); }
           };
           reader.readAsText(file);
         });
 
-        /* Admin Panel (PIN: 1999) */
+        /* Admin Panel */
         function renderAdminTelemetry() {
           var c = getVoteCounts();
           document.getElementById("adminTelemetrySummary").innerHTML =
             '<div class="stat-card"><div class="stat-val">' + STATE.visitorLog.length + '</div><div class="stat-lbl">Unique Visits</div></div>' +
             '<div class="stat-card"><div class="stat-val">' + c.yes + '</div><div class="stat-lbl">Yes Votes</div></div>' +
             '<div class="stat-card"><div class="stat-val">' + c.no + '</div><div class="stat-lbl">No Votes</div></div>';
-
           var rows = [];
           ["glossary", "spelling", "phrases", "admin_az"].forEach(function (tr) {
-            (STATE.reviews[tr] || []).forEach(function (r) {
-              rows.push({
-                user: r.name || "Aspirant",
-                track: tr,
-                vote: (r.vote || "yes").toUpperCase(),
-                suggestion: r.text || "—",
-                at: r.at || ""
-              });
-            });
+            (STATE.reviews[tr] || []).forEach(function (r) { rows.push({ user: r.name || "Aspirant", track: tr, vote: (r.vote || "yes").toUpperCase(), suggestion: r.text || "—", at: r.at || "" }); });
           });
-
           if (!rows.length && STATE.visitorLog.length) {
-            rows = STATE.visitorLog.map(function (v) {
-              return {
-                user: v.user,
-                track: v.lastTrack || "catalog",
-                vote: v.vote ? v.vote.toUpperCase() : "VISIT ONLY",
-                suggestion: v.suggestion || "—",
-                at: v.lastSeen || ""
-              };
-            });
+            rows = STATE.visitorLog.map(function (v) { return { user: v.user, track: v.lastTrack || "catalog", vote: v.vote ? v.vote.toUpperCase() : "VISIT ONLY", suggestion: v.suggestion || "—", at: v.lastSeen || "" }; });
           }
-
-          document.getElementById("adminFeedbackTable").innerHTML = rows.length
-            ? rows.map(function (r) {
-                return '<div style="padding:6px 0;border-bottom:1px solid var(--line);">' +
-                  '<div class="row between"><strong>' + escapeHtml(r.user) + " · " + escapeHtml(r.track) + "</strong><span class=\"badge\">" + escapeHtml(r.vote) + "</span></div>" +
-                  '<div style="margin-top:2px;">' + escapeHtml(r.suggestion) + '</div><div class="muted" style="font-size:10px;">' + escapeHtml(r.at) + "</div></div>";
-              }).join("")
-            : '<div class="muted">No student reviews or visitor records yet.</div>';
+          document.getElementById("adminFeedbackTable").innerHTML = rows.length ? rows.map(function (r) {
+            return '<div style="padding:6px 0;border-bottom:1px solid var(--line);"><div class="row between"><strong>' + escapeHtml(r.user) + " · " + escapeHtml(r.track) + '</strong><span class="badge">' + escapeHtml(r.vote) + '</span></div><div style="margin-top:2px;">' + escapeHtml(r.suggestion) + '</div><div class="muted" style="font-size:10px;">' + escapeHtml(r.at) + "</div></div>";
+          }).join("") : '<div class="muted">No student reviews or visitor records yet.</div>';
         }
-
         document.getElementById("adminOpenBtn").addEventListener("click", function () {
-          document.getElementById("adminLockView").style.display = "block";
-          document.getElementById("adminContentView").style.display = "none";
-          document.getElementById("adminPinInput").value = "";
-          openModal("adminModal");
+          document.getElementById("adminLockView").style.display = "block"; document.getElementById("adminContentView").style.display = "none"; document.getElementById("adminPinInput").value = ""; openModal("adminModal");
         });
         document.getElementById("adminUnlockBtn").addEventListener("click", function () {
-          if (document.getElementById("adminPinInput").value.trim() !== "1999") {
-            toast("Incorrect Admin PIN."); return;
-          }
-          document.getElementById("adminLockView").style.display = "none";
-          document.getElementById("adminContentView").style.display = "block";
+          if (document.getElementById("adminPinInput").value.trim() !== ADMIN_PASS) { toast("Incorrect Admin Password."); return; }
+          document.getElementById("adminLockView").style.display = "none"; document.getElementById("adminContentView").style.display = "block";
           document.getElementById("adminAllAccessToggle").checked = !!STATE.adminAllAccess;
           document.getElementById("gateOverrideToggle").checked = !!STATE.gateOverride;
           document.getElementById("cfgMinYes").value = STATE.cfg.minYes || 100;
           document.getElementById("cfgMaxNo").value = STATE.cfg.maxNo !== undefined ? STATE.cfg.maxNo : 5;
           document.getElementById("cfgUpi").value = STATE.cfg.upi;
-          document.getElementById("cfgWa").value = STATE.cfg.wa;
+          document.getElementById("cfgTg").value = STATE.cfg.tg;
           document.getElementById("cfgUrl").value = STATE.cfg.url;
           renderAdminTelemetry();
-          document.getElementById("adminQuickLaunch").innerHTML = PACKS.map(function (p) {
-            return '<button class="btn outline sm" data-ql="' + p.id + '" type="button">' + p.short + "</button>";
-          }).join("");
-          document.querySelectorAll("[data-ql]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              closeModal("adminModal");
-              openLaunchModal(btn.getAttribute("data-ql"));
-            });
-          });
+          document.getElementById("adminQuickLaunch").innerHTML = PACKS.map(function (p) { return '<button class="btn outline sm" data-ql="' + p.id + '" type="button">' + p.short + "</button>"; }).join("");
+          document.querySelectorAll("[data-ql]").forEach(function (btn) { btn.addEventListener("click", function () { closeModal("adminModal"); openLaunchModal(btn.getAttribute("data-ql")); }); });
         });
-        document.getElementById("adminAllAccessToggle").addEventListener("change", function () {
-          STATE.adminAllAccess = !!this.checked;
-          saveState();
-          renderCatalog();
-          toast(STATE.adminAllAccess ? "Admin All-Access ON" : "Admin All-Access OFF");
-        });
-        document.getElementById("gateOverrideToggle").addEventListener("change", function () {
-          STATE.gateOverride = !!this.checked;
-          saveState();
-          renderCatalog();
-          toast(STATE.gateOverride ? "Launch Gate Override ON" : "Launch Gate Override OFF");
-        });
+        document.getElementById("adminAllAccessToggle").addEventListener("change", function () { STATE.adminAllAccess = !!this.checked; saveState(); renderCatalog(); toast(STATE.adminAllAccess ? "Admin All-Access ON" : "Admin All-Access OFF"); });
+        document.getElementById("gateOverrideToggle").addEventListener("change", function () { STATE.gateOverride = !!this.checked; saveState(); renderCatalog(); toast(STATE.gateOverride ? "Launch Gate Override ON" : "Launch Gate Override OFF"); });
         document.getElementById("saveAdminCfgBtn").addEventListener("click", function () {
           STATE.cfg.minYes = Math.max(1, parseInt(document.getElementById("cfgMinYes").value, 10) || 100);
           STATE.cfg.maxNo = Math.max(0, parseInt(document.getElementById("cfgMaxNo").value, 10) || 0);
-          STATE.cfg.upi = document.getElementById("cfgUpi").value.trim() || "abhisargodara@upi";
-          STATE.cfg.wa = document.getElementById("cfgWa").value.trim() || "919999999999";
+          STATE.cfg.upi = document.getElementById("cfgUpi").value.trim() || "abhisargodara8-1@oksbi";
+          STATE.cfg.tg = document.getElementById("cfgTg").value.trim().replace(/^@/, "") || "bhashaiq_abhisargodara";
           STATE.cfg.url = document.getElementById("cfgUrl").value.trim() || "https://godaraabhisar-arch.github.io/BhashaIQ-/";
-          saveState();
-          renderCatalog();
-          toast("Admin settings saved.");
+          saveState(); renderCatalog(); toast("Admin settings saved.");
         });
         document.getElementById("exportTelemetryBtn").addEventListener("click", function () {
           try {
-            var payload = {
-              counts: getVoteCounts(),
-              gateCleared: isLaunchGateCleared(),
-              visitors: STATE.visitorLog,
-              reviews: STATE.reviews
-            };
-            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-            var a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "bhashaiq_telemetry_" + STATE.deviceId + ".json";
-            a.click();
+            var blob = new Blob([JSON.stringify({ counts: getVoteCounts(), gateCleared: isLaunchGateCleared(), visitors: STATE.visitorLog, reviews: STATE.reviews }, null, 2)], { type: "application/json" });
+            var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "bhashaiq_telemetry_" + STATE.deviceId + ".json"; a.click();
           } catch (e) { toast("Telemetry export failed."); }
         });
 
-        /* Reset Performance Modal */
         function openResetModal() {
-          document.getElementById("resetPackSelect").innerHTML =
-            '<option value="ALL">Reset ALL Performance History</option>' +
-            PACKS.map(function (p) { return '<option value="' + p.id + '">' + p.title + "</option>"; }).join("");
+          document.getElementById("resetPackSelect").innerHTML = '<option value="ALL">Reset ALL Performance History</option>' + PACKS.map(function (p) { return '<option value="' + p.id + '">' + p.title + "</option>"; }).join("");
           openModal("resetModal");
         }
         document.getElementById("openResetModalBtn").addEventListener("click", openResetModal);
-        document.getElementById("adminResetPerfBtn").addEventListener("click", function () {
-          closeModal("adminModal");
-          openResetModal();
-        });
+        document.getElementById("adminResetPerfBtn").addEventListener("click", function () { closeModal("adminModal"); openResetModal(); });
         document.getElementById("confirmResetBtn").addEventListener("click", function () {
           var scope = document.getElementById("resetPackSelect").value;
-          if (scope === "ALL") STATE.history = [];
-          else STATE.history = STATE.history.filter(function (h) { return h.packId !== scope; });
-          saveState();
-          closeModal("resetModal");
-          renderPerformance();
-          toast("Performance reset complete.");
+          if (scope === "ALL") STATE.history = []; else STATE.history = STATE.history.filter(function (h) { return h.packId !== scope; });
+          saveState(); closeModal("resetModal"); renderPerformance(); toast("Performance reset complete.");
         });
 
-        /* Boot */
         renderCountVerification();
         renderCatalog();
-      } catch (err) {
-        console.error("BhashaIQ boot error:", err);
-      }
+      } catch (err) { console.error("BhashaIQ boot error:", err); }
     });
   </script>
 </body>
