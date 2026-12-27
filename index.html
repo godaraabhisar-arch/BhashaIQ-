@@ -242,6 +242,16 @@
       color: #FFFFFF;
     }
     .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .vote-btn.active-yes {
+      background: var(--ok);
+      color: #FFFFFF;
+      border-color: var(--ok);
+    }
+    .vote-btn.active-no {
+      background: var(--bad);
+      color: #FFFFFF;
+      border-color: var(--bad);
+    }
 
     input[type="text"], input[type="number"], input[type="password"], input[type="url"], select, textarea {
       width: 100%;
@@ -293,6 +303,22 @@
       border: 1px solid var(--line);
     }
 
+    /* Launch Gate Banner */
+    .gate-progress {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .gate-fill {
+      height: 100%;
+      background: var(--ink);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
     /* Catalog */
     .section-heading {
       display: flex;
@@ -332,6 +358,16 @@
     .pack-title { font-size: 15px; font-weight: 800; margin: 6px 0 4px; }
     .pack-desc { font-size: 12px; color: var(--muted); margin: 0; }
     .pack-price { font-size: 18px; font-weight: 900; }
+
+    /* Review Prompt Box */
+    .review-prompt {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
 
     /* Quiz View */
     .quiz-stem {
@@ -439,7 +475,7 @@
     .modal-bg.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       background: #FFFFFF;
@@ -501,6 +537,7 @@
           <span id="adminNavBadge" class="admin-badge">ADMIN ACCESS</span>
         </div>
         <div class="row">
+          <button class="btn outline sm" id="guestBtn" type="button">Guest Login</button>
           <button class="btn outline sm" id="termsBtn" type="button">T&amp;C</button>
           <button class="btn outline sm" id="adminOpenBtn" type="button">Admin</button>
         </div>
@@ -518,6 +555,22 @@
 
     <!-- TAB 1: HOME / CATALOG -->
     <section id="tab-catalog" class="tab-pane active">
+      <!-- Launch Readiness Gate Banner -->
+      <div class="panel" id="launchGatePanel">
+        <div class="row between">
+          <div>
+            <strong style="font-size:14px;">Beta Access &amp; Full Catalog Gate</strong>
+            <div class="muted" id="guestStatusLine" style="font-size:12px;">Guest mode: set a unique username &amp; password anytime (no personal info required).</div>
+          </div>
+          <span class="badge warn" id="gateStatusBadge">Locked for Public · Free Trials Open</span>
+        </div>
+        <div class="gate-progress"><div class="gate-fill" id="gateProgressFill"></div></div>
+        <div class="row between" style="font-size:12px;">
+          <span id="gateMetricsText">0 / 100 Yes votes · 0 No votes · 0 unique visits</span>
+          <span class="muted">Paid packs stay locked for everyone except Admin until gate clears.</span>
+        </div>
+      </div>
+
       <button class="btn outline sm compare-pill" id="showComparePill" type="button">Show: Why BhashaIQ Is Different ▾</button>
 
       <div class="panel" id="comparePanel">
@@ -537,7 +590,7 @@
             <tbody>
               <tr>
                 <td>Question Deduplication</td>
-                <td><strong>Zero-overlap across all 13 packs (22,200 unique items)</strong></td>
+                <td><strong>Zero-overlap across catalog (22,300 unique items)</strong></td>
                 <td>Repeated PYQs &amp; recycled mocks</td>
               </tr>
               <tr>
@@ -547,7 +600,7 @@
               </tr>
               <tr>
                 <td>Bilingual Phrases &amp; A–Z</td>
-                <td>1,500 EN↔HI phrases + 5,000 interleaved A–Z Admin Vocab</td>
+                <td>1,550 EN↔HI phrases + 5,050 interleaved A–Z Admin Vocab</td>
                 <td>Rarely covered systematically</td>
               </tr>
               <tr>
@@ -569,34 +622,38 @@
       <div class="panel" style="padding:12px 14px;">
         <div class="row between" style="margin-bottom:8px;">
           <strong style="font-size:13px;">Startup Count Verification</strong>
-          <span class="badge ok" id="totalVerifiedBadge">0 / 22,200 Verified · 13 Packs</span>
+          <span class="badge ok" id="totalVerifiedBadge">0 / 22,300 Verified · 15 Packs</span>
         </div>
         <div id="countVerificationBar" class="count-bar"></div>
       </div>
 
       <div class="section-heading">
         <h2>Track 1: Administrative Glossary</h2>
-        <span>7,850 unique terms · Rajbhasha / CSTT</span>
+        <span>7,900 total items (incl. 50 Free Trial) · Rajbhasha / CSTT</span>
       </div>
       <div id="glossaryGrid" class="pack-grid"></div>
+      <div id="glossaryReviews" class="panel" style="margin-top:12px;"></div>
 
       <div class="section-heading">
         <h2>Track 2: Spelling Errors</h2>
-        <span>7,850 unique questions · IPA + Hindi pronunciation &amp; meaning</span>
+        <span>7,900 total items (incl. 50 Free Trial) · IPA + Hindi pronunciation &amp; meaning</span>
       </div>
       <div id="spellingGrid" class="pack-grid"></div>
+      <div id="spellingReviews" class="panel" style="margin-top:12px;"></div>
 
       <div class="section-heading">
         <h2>Track 3: Phrases &amp; Expressions (वाक्यांश और अभिव्यक्तियाँ)</h2>
-        <span>1,500 unique bilingual items · खंड-2 · Part 1 (500) &amp; Part 2 (1,000)</span>
+        <span>1,550 total items (incl. 50 Free Trial) · खंड-2 · Part 1 (500) &amp; Part 2 (1,000)</span>
       </div>
       <div id="phrasesGrid" class="pack-grid"></div>
+      <div id="phrasesReviews" class="panel" style="margin-top:12px;"></div>
 
       <div class="section-heading">
         <h2>Track 4: Administrative Vocabulary (A–Z Mixed · प्रशासनिक शब्दावली)</h2>
-        <span>5,000 unique interleaved A–Z items · EN &amp; HI meanings · ₹199</span>
+        <span>5,050 total items (incl. 50 Free Trial) · EN &amp; HI meanings · ₹199</span>
       </div>
       <div id="adminAzGrid" class="pack-grid"></div>
+      <div id="adminAzReviews" class="panel" style="margin-top:12px;"></div>
     </section>
 
     <!-- QUIZ RUNNER -->
@@ -729,7 +786,7 @@
     <section id="tab-share" class="tab-pane">
       <div class="panel">
         <h2 style="margin:0 0 6px;font-size:17px;">Share BhashaIQ</h2>
-        <p class="muted" style="font-size:12px;margin:0 0 10px;">Help fellow SSC CHT &amp; Rajbhasha aspirants discover BhashaIQ (22,200 offline unique items).</p>
+        <p class="muted" style="font-size:12px;margin:0 0 10px;">Help fellow SSC CHT &amp; Rajbhasha aspirants discover BhashaIQ offline.</p>
         <label class="field-lbl" for="shareUrlBox">Public Website URL</label>
         <div class="row">
           <input type="text" id="shareUrlBox" readonly style="flex:1;" />
@@ -740,6 +797,28 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- GUEST USERNAME & PASSWORD MODAL -->
+  <div class="modal-bg" id="guestModal">
+    <div class="modal">
+      <div class="row between">
+        <h3>Guest Account (Optional Info)</h3>
+        <button class="btn soft sm" data-close="guestModal" type="button">✕</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin:4px 0 10px;">No real name, email, or phone number required. Pick a unique username and password to return to your guest session later.</p>
+      <label class="field-lbl" for="guestUserInput">Unique Guest Username</label>
+      <input type="text" id="guestUserInput" placeholder="e.g., cht_aspirant_07" autocomplete="username" />
+      <label class="field-lbl" for="guestPassInput">Password (for future logins)</label>
+      <input type="password" id="guestPassInput" placeholder="Create or enter password" autocomplete="current-password" />
+      <div class="row" style="margin-top:12px;justify-content:space-between;">
+        <button class="btn outline sm" id="guestLogoutBtn" type="button">Sign Out</button>
+        <div class="row">
+          <button class="btn outline sm" id="guestLoginBtn" type="button">Log In</button>
+          <button class="btn sm" id="guestRegisterBtn" type="button">Create Guest ID</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- LAUNCH OPTIONS MODAL -->
@@ -782,6 +861,10 @@
         <button class="btn soft sm" data-close="unlockModal" type="button">✕</button>
       </div>
       <p class="muted" id="unlockPackPrice" style="font-size:13px;margin:2px 0 10px;"></p>
+
+      <div id="unlockGateNotice" class="review-prompt" style="display:none;">
+        <strong>Launch Gate Active:</strong> Paid packs stay locked for all public users until at least 100 unique students vote <strong>Yes</strong> with minimal <strong>No</strong> responses. Admin (<code>1999</code>) can unlock anytime.
+      </div>
 
       <div class="row" style="background:var(--soft);padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:10px;">
         <div style="flex:0 0 88px;height:88px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;">
@@ -839,9 +922,28 @@
         <div class="row between" style="background:var(--soft);padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;">
           <div>
             <strong style="font-size:13px;">Admin All-Access Mode</strong>
-            <div class="muted" style="font-size:11px;">Unlocks all 13 packs without fake payment logs</div>
+            <div class="muted" style="font-size:11px;">Unlocks all paid packs for Admin only</div>
           </div>
           <input type="checkbox" id="adminAllAccessToggle" style="width:20px;height:20px;" />
+        </div>
+
+        <div class="row between" style="background:var(--soft);padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;">
+          <div>
+            <strong style="font-size:13px;">Override 100-Yes Launch Gate</strong>
+            <div class="muted" style="font-size:11px;">Allow public users to unlock paid packs before 100 Yes votes</div>
+          </div>
+          <input type="checkbox" id="gateOverrideToggle" style="width:20px;height:20px;" />
+        </div>
+
+        <div class="row" style="gap:8px;">
+          <div style="flex:1;">
+            <label class="field-lbl" for="cfgMinYes">Required Yes Votes</label>
+            <input type="number" id="cfgMinYes" min="1" value="100" />
+          </div>
+          <div style="flex:1;">
+            <label class="field-lbl" for="cfgMaxNo">Max Allowed No Votes</label>
+            <input type="number" id="cfgMaxNo" min="0" value="5" />
+          </div>
         </div>
 
         <label class="field-lbl" for="cfgUpi">UPI ID</label>
@@ -851,14 +953,19 @@
         <input type="text" id="cfgWa" inputmode="numeric" />
 
         <label class="field-lbl" for="cfgUrl">Public Website URL</label>
-        <input type="url" id="cfgUrl" placeholder="https://bhashaiq.app" />
+        <input type="url" id="cfgUrl" placeholder="https://godaraabhisar-arch.github.io/BhashaIQ-/" />
 
         <div class="row" style="margin-top:10px;">
           <button class="btn sm" id="saveAdminCfgBtn" type="button">Save Settings</button>
+          <button class="btn outline sm" id="exportTelemetryBtn" type="button">Export Telemetry JSON</button>
           <button class="btn danger sm" id="adminResetPerfBtn" type="button">Reset Performance</button>
         </div>
 
-        <label class="field-lbl" style="margin-top:14px;">Quick-Launch Review Grid (All 13 Packs)</label>
+        <label class="field-lbl" style="margin-top:14px;">Launch Feedback &amp; Visitor Log</label>
+        <div id="adminTelemetrySummary" class="stat-grid" style="margin-bottom:8px;"></div>
+        <div id="adminFeedbackTable" style="max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;"></div>
+
+        <label class="field-lbl" style="margin-top:14px;">Quick-Launch Review Grid (All Packs)</label>
         <div id="adminQuickLaunch" class="ql-grid"></div>
       </div>
     </div>
@@ -891,9 +998,9 @@
       <div style="font-size:13px;line-height:1.55;margin-top:8px;">
         <p><strong>BhashaIQ</strong> is an offline educational practice platform created by <strong>Abhisar Godara (SSC CHT Aspirant)</strong> for SSC CHT, Rajbhasha, and translator exam preparation.</p>
         <ul style="padding-left:18px;margin:8px 0;">
-          <li>All 13 packs (22,200 unique items) are stored locally in this single file and run offline.</li>
+          <li>All packs are stored locally in this single file and run offline.</li>
+          <li>Free trial packs (50 items each) stay accessible during beta validation; paid packs remain gated until the 100-Yes launch threshold (unless overridden by Admin).</li>
           <li>One-time micro-pack purchases are verified via 12-digit UPI UTR submitted on WhatsApp.</li>
-          <li>Unlock codes are personal and intended for individual exam preparation only.</li>
           <li>Do not redistribute, scrape, or capture screenshots of paid test content.</li>
         </ul>
       </div>
@@ -908,10 +1015,9 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       try {
-        var STORAGE_KEY = "bhashaiq_state_v16";
+        var STORAGE_KEY = "bhashaiq_state_v18";
         var memStore = {};
 
-        /* Safe storage fallback for offline / sandboxed iframe execution */
         function safeGet(k) {
           try {
             return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null);
@@ -929,27 +1035,42 @@
         function loadState() {
           var def = {
             deviceId: "BIQ-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
-            unlocked: { trial_glossary: true, trial_spelling: true },
+            guestUsers: {},
+            currentGuest: null,
+            visitorLog: [],
+            unlocked: {
+              trial_glossary: true,
+              trial_spelling: true,
+              trial_phrases: true,
+              trial_admin_az: true
+            },
             adminAllAccess: false,
+            gateOverride: false,
             soundOn: true,
             hideCompare: false,
             cfg: {
               upi: "abhisargodara@upi",
               wa: "919999999999",
-              url: "https://bhashaiq.app"
+              url: "https://godaraabhisar-arch.github.io/BhashaIQ-/",
+              minYes: 100,
+              maxNo: 5
             },
             history: [],
             bookmarks: [],
             payments: [],
-            desk: []
+            desk: [],
+            reviews: { glossary: [], spelling: [], phrases: [], admin_az: [] }
           };
           try {
             var raw = safeGet(STORAGE_KEY);
             if (!raw) return def;
             var parsed = JSON.parse(raw);
             return Object.assign(def, parsed, {
+              guestUsers: Object.assign({}, parsed.guestUsers || {}),
               unlocked: Object.assign(def.unlocked, parsed.unlocked || {}),
-              cfg: Object.assign(def.cfg, parsed.cfg || {})
+              cfg: Object.assign(def.cfg, parsed.cfg || {}),
+              reviews: Object.assign(def.reviews, parsed.reviews || {}),
+              visitorLog: Array.isArray(parsed.visitorLog) ? parsed.visitorLog : []
             });
           } catch (e) {
             return def;
@@ -961,6 +1082,53 @@
           try { safeSet(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
         }
 
+        function currentActorName() {
+          return STATE.currentGuest ? ("@" + STATE.currentGuest) : ("Guest-" + STATE.deviceId);
+        }
+
+        function recordVisit(actor) {
+          var key = actor || currentActorName();
+          var existing = STATE.visitorLog.find(function (v) { return v.user === key; });
+          if (existing) {
+            existing.visits = (existing.visits || 1) + 1;
+            existing.lastSeen = new Date().toLocaleString();
+          } else {
+            STATE.visitorLog.unshift({
+              user: key,
+              deviceId: STATE.deviceId,
+              visits: 1,
+              vote: null,
+              lastTrack: "catalog",
+              suggestion: "",
+              lastSeen: new Date().toLocaleString()
+            });
+          }
+          saveState();
+        }
+        recordVisit(currentActorName());
+
+        function getVoteCounts() {
+          var yes = 0;
+          var no = 0;
+          var tracks = ["glossary", "spelling", "phrases", "admin_az"];
+          tracks.forEach(function (tr) {
+            (STATE.reviews[tr] || []).forEach(function (r) {
+              if (r.vote === "yes") yes++;
+              else if (r.vote === "no") no++;
+            });
+          });
+          return { yes: yes, no: no };
+        }
+
+        function isLaunchGateCleared() {
+          if (STATE.gateOverride) return true;
+          var c = getVoteCounts();
+          var minYes = Number(STATE.cfg.minYes) || 100;
+          var maxNo = Number(STATE.cfg.maxNo);
+          if (isNaN(maxNo)) maxNo = 5;
+          return c.yes >= minYes && c.no <= maxNo;
+        }
+
         function toast(msg) {
           var el = document.getElementById("toast");
           if (!el) return;
@@ -970,7 +1138,12 @@
           toast._t = setTimeout(function () { el.classList.remove("show"); }, 2600);
         }
 
-        /* Safe Clipboard (works offline & inside iframes) */
+        function escapeHtml(s) {
+          return String(s || "").replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+
         function copyTextSafe(text, successMsg) {
           var str = String(text || "");
           try {
@@ -1006,9 +1179,9 @@
           var grid = document.getElementById("watermarkGrid");
           if (!grid) return;
           var html = "";
-          var label = "BhashaIQ · " + STATE.deviceId;
+          var label = "BhashaIQ · " + currentActorName();
           for (var i = 0; i < 24; i++) {
-            html += '<div class="wm-cell">' + label + "</div>";
+            html += '<div class="wm-cell">' + escapeHtml(label) + "</div>";
           }
           grid.innerHTML = html;
         }
@@ -1036,7 +1209,6 @@
           if (ps) ps.classList.remove("active");
         });
 
-        /* Anti-screenshot / copy guard on quiz view */
         document.addEventListener("copy", function (e) {
           var quizEl = document.getElementById("tab-quiz");
           if (quizEl && quizEl.classList.contains("active")) {
@@ -1175,9 +1347,9 @@
           "Service Rules & Establishment"
         ];
 
-        /* Exact 13-Pack Catalog (22,200 Total Unique Items) */
+        /* 15-Pack Catalog (22,300 Total Unique Items incl. 4 Free Trials) */
         var PACKS = [
-          { id: "trial_glossary", track: "glossary", title: "Free Trial — Administrative Glossary", short: "G-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "Seeds 26 core Rajbhasha/CSTT terms + 24 starter terms." },
+          { id: "trial_glossary", track: "glossary", title: "Free Trial — Administrative Glossary", short: "G-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter Rajbhasha/CSTT terms." },
           { id: "day1_glossary", track: "glossary", title: "Day 1 Pack — Administrative Glossary", short: "G-Day1", price: 39, target: 500, diff: "Easy / Moderate / Hard", code: "DAY1PRO", desc: "500 unique official drafting & Rajbhasha terms." },
           { id: "day2_glossary", track: "glossary", title: "Day 2 Pack — Administrative Glossary", short: "G-Day2", price: 69, target: 800, diff: "Moderate – Hard", code: "DAY2PRO", desc: "800 zero-overlap administrative & legislative terms." },
           { id: "week1_glossary", track: "glossary", title: "Weekly Mega Test #1 — Glossary", short: "G-Week1", price: 99, target: 1500, diff: "Moderate – Hard", code: "WEEK1PRO", desc: "1,500 terms across 6 domain-matched sections." },
@@ -1189,9 +1361,11 @@
           { id: "week1_spelling", track: "spelling", title: "Weekly Mega Test #1 — Spelling", short: "S-Week1", price: 149, target: 1500, diff: "Moderate – Hard", code: "GWEEK1PRO", desc: "1,500 spelling errors across 6 orthography sections." },
           { id: "mega2_spelling", track: "spelling", title: "Mega Marathon 2 — Spelling", short: "S-Mega2", price: 249, target: 5000, diff: "Moderate – Hard", code: "SMEGA2PRO", desc: "5,000 fresh spelling traps with full Hindi meaning." },
 
+          { id: "trial_phrases", track: "phrases", title: "Free Trial — Phrases & Expressions", short: "Phr-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter bilingual EN↔HI phrases & expressions." },
           { id: "phrases_500", track: "phrases", title: "Phrases & Expressions — Part 1 (500)", short: "Phr-500", price: 59, target: 500, diff: "Easy / Moderate / Difficult", code: "PHRASE500", desc: "500 bilingual EN↔HI phrases across 4 rotating formats." },
           { id: "phrases_1000", track: "phrases", title: "Phrases & Expressions — Part 2 (1,000)", short: "Phr-1000", price: 69, target: 1000, diff: "Easy / Moderate / Difficult", code: "PHRASE1000", desc: "1,000 fresh bilingual phrases & idioms (zero tags)." },
 
+          { id: "trial_admin_az", track: "admin_az", title: "Free Trial — Admin Vocab A–Z", short: "Vocab-Trial", price: 0, target: 50, diff: "Easy", code: "", desc: "50 starter A–Z administrative terms with EN & HI meanings." },
           { id: "admin_vocab_5000", track: "admin_az", title: "Administrative Vocabulary — A to Z (5,000 Mixed)", short: "Vocab-5000", price: 199, target: 5000, diff: "Mixed (Easy / Moderate / Difficult)", code: "VOCAB5000", desc: "5,000 interleaved A–Z official terms with EN & HI meanings." }
         ];
 
@@ -1202,6 +1376,9 @@
           return null;
         }
         function isUnlocked(id) {
+          var p = getPack(id);
+          if (!p) return false;
+          if (p.price === 0) return true;
           return !!STATE.adminAllAccess || !!STATE.unlocked[id];
         }
 
@@ -1209,7 +1386,6 @@
         var BANKS = {};
         var globalUsed = new Set();
 
-        /* Length-Matching & Similarity Scorer for Hard Distractors */
         function pickHardDistractors(correct, pool, count) {
           var targetLen = String(correct || "").length;
           var seen = new Set([correct]);
@@ -1260,7 +1436,6 @@
           return { options: opts, answer: opts.indexOf(cleanCorrect) };
         }
 
-        /* Track 1: 26 Core Rajbhasha/CSTT Administrative Glossary Terms */
         var CORE_GLOSSARY = [
           ["Office Memorandum", "कार्यालय ज्ञापन", 1],
           ["Department of Official Language", "राजभाषा विभाग", 5],
@@ -1379,7 +1554,6 @@
           BANKS[packId] = arr;
         }
 
-        /* Track 2: Spelling Errors Seed (with IPA, Devanagari pron., Hindi meaning, trap note) */
         var SPELLING_SEED = [
           ["Accommodate", "Acommodate", "Accomodate", "Acomodate", "/əˈkɒmədeɪt/", "अकॉमडेट", "समायोजित करना", "Double c AND double m."],
           ["Bureaucracy", "Bureaucrasy", "Burocracy", "Beaurocracy", "/bjʊəˈrɒkrəsi/", "ब्यूरॉक्रसी", "नौकरशाही", "Keep 'eau' after b, ends in -cracy."],
@@ -1448,7 +1622,6 @@
           BANKS[packId] = arr;
         }
 
-        /* Track 3: Phrases & Expressions (1,500 Bilingual Items — zero bracketed handout tags, 4 rotating formats) */
         var PHRASE_CORPUS = [
           ["In black and white", "लिखित रूप में", "All instructions must be issued in black and white.", 0],
           ["Matter is sub judice", "मामला न्यायाधीन है", "No comment can be made as the matter is sub judice.", 1],
@@ -1599,7 +1772,6 @@
           BANKS[packId] = arr;
         }
 
-        /* Track 4: Administrative Vocabulary A–Z (5,000 Interleaved Mixed Bilingual Items) */
         var ADMIN_VOCAB_SEED = [
           ["A", "Abeyance", "Temporary suspension or state of dormancy of an order or right", "प्रास्थगन / अस्थायी रोक"],
           ["A", "Adjournment", "Suspension of a meeting or legislative sitting to a later time", "स्थगन"],
@@ -1748,6 +1920,33 @@
 
         var vocabUsed = new Set();
 
+        function fillAdminTrial50() {
+          var arr = [];
+          var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+          for (var i = 0; i < ADMIN_VOCAB_SEED.length && arr.length < 50; i++) {
+            var seed = ADMIN_VOCAB_SEED[i];
+            var stem = 'Choose the exact Hindi administrative equivalent of "' + seed[1] + '":';
+            if (globalUsed.has(stem.toLowerCase())) continue;
+            globalUsed.add(stem.toLowerCase());
+            var pool = ADMIN_VOCAB_SEED.filter(function (_, idx) { return idx !== i; }).map(function (x) { return x[3]; });
+            var packed = makeOptSet(seed[3], pool, i + 701);
+            arr.push({
+              id: "trial_admin_az_" + arr.length,
+              packId: "trial_admin_az",
+              track: "admin_az",
+              section: ADMIN_AZ_SECTIONS[arr.length % ADMIN_AZ_SECTIONS.length],
+              diff: "Easy",
+              stem: stem,
+              options: packed.options,
+              answer: packed.answer,
+              ttsEn: seed[1] + ". " + seed[2],
+              ttsHi: seed[3],
+              explain: "Letter " + letters[i % letters.length] + " · <strong>" + seed[1] + "</strong> ↔ <strong>" + seed[3] + "</strong><br/>• English Meaning: " + seed[2]
+            });
+          }
+          BANKS["trial_admin_az"] = arr;
+        }
+
         function fillAdminVocab5000() {
           var packId = "admin_vocab_5000";
           var target = 5000;
@@ -1881,9 +2080,11 @@
           fillSpelling("week1_spelling", 1500, ["Moderate", "Hard"], SPELLING_SECTIONS, 3200);
           fillSpelling("mega2_spelling", 5000, ["Moderate", "Hard"], SPELLING_SECTIONS, 7000);
 
+          fillPhrases("trial_phrases", 50, 1500, { easy: 50, mod: 50 });
           fillPhrases("phrases_500", 500, 0, { easy: 150, mod: 350 });
           fillPhrases("phrases_1000", 1000, 500, { easy: 300, mod: 700 });
 
+          fillAdminTrial50();
           fillAdminVocab5000();
         }
 
@@ -1937,7 +2138,85 @@
         });
         document.getElementById("termsBtn").addEventListener("click", function () { openModal("termsModal"); });
 
-        /* Render Count Verification & Catalog */
+        /* Guest Username & Password Controls */
+        document.getElementById("guestBtn").addEventListener("click", function () {
+          document.getElementById("guestUserInput").value = STATE.currentGuest || "";
+          document.getElementById("guestPassInput").value = "";
+          openModal("guestModal");
+        });
+
+        document.getElementById("guestRegisterBtn").addEventListener("click", function () {
+          var u = document.getElementById("guestUserInput").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+          var p = document.getElementById("guestPassInput").value;
+          if (u.length < 3 || p.length < 4) {
+            toast("Username must be 3+ chars and password 4+ chars.");
+            return;
+          }
+          if (STATE.guestUsers[u]) {
+            toast("Username already taken on this browser. Try Log In.");
+            return;
+          }
+          STATE.guestUsers[u] = { pass: p, createdAt: new Date().toLocaleString() };
+          STATE.currentGuest = u;
+          recordVisit("@" + u);
+          buildWatermark();
+          renderCatalog();
+          closeModal("guestModal");
+          toast("Guest account @" + u + " created.");
+        });
+
+        document.getElementById("guestLoginBtn").addEventListener("click", function () {
+          var u = document.getElementById("guestUserInput").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+          var p = document.getElementById("guestPassInput").value;
+          if (!STATE.guestUsers[u] || STATE.guestUsers[u].pass !== p) {
+            toast("Invalid guest username or password.");
+            return;
+          }
+          STATE.currentGuest = u;
+          recordVisit("@" + u);
+          buildWatermark();
+          renderCatalog();
+          closeModal("guestModal");
+          toast("Signed in as @" + u);
+        });
+
+        document.getElementById("guestLogoutBtn").addEventListener("click", function () {
+          STATE.currentGuest = null;
+          saveState();
+          buildWatermark();
+          renderCatalog();
+          closeModal("guestModal");
+          toast("Switched back to anonymous guest ID.");
+        });
+
+        /* Render Gate, Count Verification, Catalog & Public Reviews */
+        function renderGateBanner() {
+          var counts = getVoteCounts();
+          var minYes = Number(STATE.cfg.minYes) || 100;
+          var maxNo = Number(STATE.cfg.maxNo);
+          if (isNaN(maxNo)) maxNo = 5;
+          var cleared = isLaunchGateCleared();
+          var pct = Math.min(100, Math.round((counts.yes / minYes) * 100));
+
+          document.getElementById("gateProgressFill").style.width = pct + "%";
+          document.getElementById("gateMetricsText").textContent =
+            counts.yes + " / " + minYes + " Yes votes · " + counts.no + " No votes (max " + maxNo + ") · " + STATE.visitorLog.length + " unique visits";
+
+          var badge = document.getElementById("gateStatusBadge");
+          if (cleared) {
+            badge.className = "badge ok";
+            badge.textContent = STATE.gateOverride ? "Gate Overridden · Public Unlock On" : "Launch Gate Cleared · Full Catalog Open";
+          } else {
+            badge.className = "badge warn";
+            badge.textContent = "Locked for Public · Free Trials Open";
+          }
+
+          document.getElementById("guestStatusLine").textContent = STATE.currentGuest
+            ? ("Signed in as guest @" + STATE.currentGuest + " · No personal info required.")
+            : ("Anonymous guest (" + STATE.deviceId + ") · Optional username & password available.");
+          document.getElementById("guestBtn").textContent = STATE.currentGuest ? ("@" + STATE.currentGuest) : "Guest Login";
+        }
+
         function renderCountVerification() {
           var bar = document.getElementById("countVerificationBar");
           var badge = document.getElementById("totalVerifiedBadge");
@@ -1947,33 +2226,139 @@
             sum += len;
             return '<span class="count-chip">' + p.short + ": " + len.toLocaleString() + "</span>";
           }).join("");
-          badge.textContent = sum.toLocaleString() + " / 22,200 Verified · 13 Packs";
+          badge.textContent = sum.toLocaleString() + " / 22,300 Verified · " + PACKS.length + " Packs";
         }
 
         function packCardHTML(p) {
           var unlocked = isUnlocked(p.id);
           var count = (BANKS[p.id] || []).length;
+          var gateCleared = isLaunchGateCleared();
+          var actionBtn;
+          if (p.price === 0 || unlocked) {
+            actionBtn = '<button class="btn sm" data-launch="' + p.id + '" type="button">Start Test</button>';
+          } else if (!gateCleared && !STATE.adminAllAccess) {
+            actionBtn = '<button class="btn soft sm" data-unlock="' + p.id + '" type="button">Locked (Beta)</button>';
+          } else {
+            actionBtn = '<button class="btn outline sm" data-unlock="' + p.id + '" type="button">Unlock ₹' + p.price + "</button>";
+          }
           return (
             '<div class="pack-card">' +
               "<div>" +
                 '<div class="row between">' +
                   '<span class="badge">' + p.diff + "</span>" +
-                  '<span class="badge ' + (unlocked ? "ok" : "") + '">' + (unlocked ? "Unlocked" : "Locked") + "</span>" +
+                  '<span class="badge ' + (unlocked ? "ok" : "warn") + '">' + (unlocked ? "Unlocked" : (gateCleared ? "Locked" : "Gate Locked")) + "</span>" +
                 "</div>" +
                 '<div class="pack-title">' + p.title + "</div>" +
                 '<p class="pack-desc">' + p.desc + " (" + count.toLocaleString() + " unique items)</p>" +
               "</div>" +
               '<div class="row between">' +
                 '<span class="pack-price">' + (p.price === 0 ? "Free" : "₹" + p.price) + "</span>" +
-                (unlocked
-                  ? '<button class="btn sm" data-launch="' + p.id + '" type="button">Start Test</button>'
-                  : '<button class="btn outline sm" data-unlock="' + p.id + '" type="button">Unlock ₹' + p.price + "</button>") +
+                actionBtn +
               "</div>" +
             "</div>"
           );
         }
 
+        var TRACK_REVIEW_TARGETS = [
+          { track: "glossary", elId: "glossaryReviews", label: "Administrative Glossary" },
+          { track: "spelling", elId: "spellingReviews", label: "Spelling Errors" },
+          { track: "phrases", elId: "phrasesReviews", label: "Phrases & Expressions" },
+          { track: "admin_az", elId: "adminAzReviews", label: "Administrative Vocabulary A–Z" }
+        ];
+
+        function renderAllTrackReviews() {
+          if (!STATE.reviews) STATE.reviews = { glossary: [], spelling: [], phrases: [], admin_az: [] };
+          var draftVotes = {};
+          TRACK_REVIEW_TARGETS.forEach(function (cfg) {
+            var box = document.getElementById(cfg.elId);
+            if (!box) return;
+            var list = STATE.reviews[cfg.track] || [];
+            var yesCount = list.filter(function (r) { return r.vote === "yes"; }).length;
+            var noCount = list.filter(function (r) { return r.vote === "no"; }).length;
+            draftVotes[cfg.track] = "yes";
+
+            box.innerHTML =
+              '<div class="row between" style="margin-bottom:8px;">' +
+                '<strong style="font-size:14px;">Public Reviews &amp; Launch Poll · ' + cfg.label + "</strong>" +
+                '<span class="badge">Yes: ' + yesCount + " · No: " + noCount + " (" + list.length + ")</span>" +
+              "</div>" +
+              '<div class="review-prompt">' +
+                "<strong>Launch Readiness Check:</strong> Do you like the free trial experience, and should we launch the full BhashaIQ catalog now? If any improvements are needed, please mention them below." +
+              "</div>" +
+              '<div class="row" style="margin-bottom:8px;">' +
+                '<input type="text" data-rev-name="' + cfg.track + '" value="' + escapeHtml(currentActorName()) + '" placeholder="Display name or guest username" style="flex:1;min-width:150px;" />' +
+                '<button class="btn outline sm vote-btn active-yes" data-rev-vote-pick="' + cfg.track + ':yes" type="button">Yes — Ready to Launch</button>' +
+                '<button class="btn outline sm vote-btn" data-rev-vote-pick="' + cfg.track + ':no" type="button">No — Needs Work</button>' +
+              "</div>" +
+              '<div class="row">' +
+                '<input type="text" data-rev-text="' + cfg.track + '" placeholder="Share suggestions or improvements needed before launch..." style="flex:1;" />' +
+                '<button class="btn sm" data-rev-post="' + cfg.track + '" type="button">Submit</button>' +
+              "</div>" +
+              '<div style="margin-top:10px;">' +
+                (list.length
+                  ? list.map(function (r) {
+                      var voteBadge = r.vote === "no"
+                        ? '<span class="badge bad">No</span>'
+                        : '<span class="badge ok">Yes</span>';
+                      return '<div style="padding:7px 0;border-top:1px solid var(--line);font-size:12px;">' +
+                        '<div class="row between"><strong>' + escapeHtml(r.name || "Aspirant") + "</strong><div class=\"row\">" + voteBadge + '<span class="muted">' + escapeHtml(r.at) + "</span></div></div>" +
+                        '<div style="margin-top:3px;">' + escapeHtml(r.text || "Voted without extra comment.") + "</div></div>";
+                    }).join("")
+                  : '<div class="muted" style="font-size:12px;margin-top:6px;">No public feedback yet. Submit your Yes/No vote and suggestions above.</div>') +
+              "</div>";
+          });
+
+          document.querySelectorAll("[data-rev-vote-pick]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var parts = btn.getAttribute("data-rev-vote-pick").split(":");
+              var tr = parts[0];
+              var val = parts[1];
+              draftVotes[tr] = val;
+              document.querySelectorAll('[data-rev-vote-pick^="' + tr + ':"]').forEach(function (b) {
+                var bv = b.getAttribute("data-rev-vote-pick").split(":")[1];
+                b.classList.toggle("active-yes", bv === val && val === "yes");
+                b.classList.toggle("active-no", bv === val && val === "no");
+              });
+            });
+          });
+
+          document.querySelectorAll("[data-rev-post]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var tr = btn.getAttribute("data-rev-post");
+              var nameEl = document.querySelector('[data-rev-name="' + tr + '"]');
+              var textEl = document.querySelector('[data-rev-text="' + tr + '"]');
+              var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : currentActorName();
+              var text = textEl ? textEl.value.trim() : "";
+              var vote = draftVotes[tr] || "yes";
+
+              STATE.reviews[tr].unshift({
+                name: name,
+                vote: vote,
+                text: text,
+                at: new Date().toLocaleDateString()
+              });
+
+              var logRow = STATE.visitorLog.find(function (v) { return v.user === name; });
+              if (!logRow) {
+                logRow = { user: name, deviceId: STATE.deviceId, visits: 1, vote: vote, lastTrack: tr, suggestion: text, lastSeen: new Date().toLocaleString() };
+                STATE.visitorLog.unshift(logRow);
+              } else {
+                logRow.vote = vote;
+                logRow.lastTrack = tr;
+                if (text) logRow.suggestion = text;
+                logRow.lastSeen = new Date().toLocaleString();
+              }
+
+              saveState();
+              renderGateBanner();
+              renderCatalog();
+              toast("Feedback recorded (" + vote.toUpperCase() + ").");
+            });
+          });
+        }
+
         function renderCatalog() {
+          renderGateBanner();
           document.getElementById("adminNavBadge").classList.toggle("show", !!STATE.adminAllAccess);
           document.getElementById("glossaryGrid").innerHTML = PACKS.filter(function (p) { return p.track === "glossary"; }).map(packCardHTML).join("");
           document.getElementById("spellingGrid").innerHTML = PACKS.filter(function (p) { return p.track === "spelling"; }).map(packCardHTML).join("");
@@ -1986,6 +2371,8 @@
           document.querySelectorAll("[data-unlock]").forEach(function (btn) {
             btn.addEventListener("click", function () { openUnlockModal(btn.getAttribute("data-unlock")); });
           });
+
+          renderAllTrackReviews();
         }
 
         /* Launch & Quiz Engine */
@@ -2000,9 +2387,9 @@
             ? GLOSSARY_SECTIONS
             : (p.id === "week1_spelling" || p.id === "mega2_spelling")
               ? SPELLING_SECTIONS
-              : (p.id === "phrases_500" || p.id === "phrases_1000")
+              : (p.id === "phrases_500" || p.id === "phrases_1000" || p.id === "trial_phrases")
                 ? PHRASE_SECTIONS
-                : (p.id === "admin_vocab_5000") ? ADMIN_AZ_SECTIONS : [];
+                : (p.id === "admin_vocab_5000" || p.id === "trial_admin_az") ? ADMIN_AZ_SECTIONS : [];
           var wrap = document.getElementById("launchSecWrap");
           var sel = document.getElementById("launchSecSel");
           if (secs.length) {
@@ -2021,7 +2408,7 @@
           var p = getPack(packId);
           if (!p) return;
           var pool = (BANKS[packId] || []).slice();
-          if ((packId === "week1_glossary" || packId === "mega2_glossary" || packId === "week1_spelling" || packId === "mega2_spelling" || packId === "phrases_500" || packId === "phrases_1000" || packId === "admin_vocab_5000") && secFilter && secFilter !== "all") {
+          if ((packId === "week1_glossary" || packId === "mega2_glossary" || packId === "week1_spelling" || packId === "mega2_spelling" || packId === "phrases_500" || packId === "phrases_1000" || packId === "trial_phrases" || packId === "admin_vocab_5000" || packId === "trial_admin_az") && secFilter && secFilter !== "all") {
             pool = pool.filter(function (q) { return q.section === secFilter; });
           }
           var total = countChoice === "all" ? pool.length : Math.min(pool.length, parseInt(countChoice, 10) || 25);
@@ -2232,8 +2619,10 @@
           var p = getPack(packId);
           if (!p) return;
           activeUnlockPack = p;
+          var gateCleared = isLaunchGateCleared();
           document.getElementById("unlockPackTitle").textContent = "Unlock " + p.title;
           document.getElementById("unlockPackPrice").textContent = "One-time fee: ₹" + p.price + " · Code option available below";
+          document.getElementById("unlockGateNotice").style.display = (!gateCleared && !STATE.adminAllAccess) ? "block" : "none";
           document.getElementById("upiIdDisplay").textContent = STATE.cfg.upi;
           document.getElementById("utrInput").value = "";
           document.getElementById("unlockCodeInput").value = "";
@@ -2271,8 +2660,15 @@
           } catch (e) {}
         });
 
+        function guardPublicGateOrAdmin() {
+          if (STATE.adminAllAccess || isLaunchGateCleared()) return true;
+          toast("Paid packs remain locked until 100 Yes votes are reached.");
+          return false;
+        }
+
         document.getElementById("sendUtrWaBtn").addEventListener("click", function () {
           if (!activeUnlockPack) return;
+          if (!guardPublicGateOrAdmin()) return;
           var utr = document.getElementById("utrInput").value.replace(/\D/g, "");
           if (utr.length !== 12) { toast("Please enter a valid 12-digit UTR."); return; }
           STATE.payments.unshift({
@@ -2284,7 +2680,7 @@
             at: new Date().toLocaleString()
           });
           saveState();
-          var msg = "Hi Abhisar, I paid ₹" + activeUnlockPack.price + " for " + activeUnlockPack.title + ".\nUTR: " + utr + "\nDevice ID: " + STATE.deviceId + "\nPlease share my unlock code.";
+          var msg = "Hi Abhisar, I paid ₹" + activeUnlockPack.price + " for " + activeUnlockPack.title + ".\nUTR: " + utr + "\nUser: " + currentActorName() + "\nPlease share my unlock code.";
           window.open("https://wa.me/" + STATE.cfg.wa.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
           toast("Logged in My Payments. Opening WhatsApp...");
           closeModal("unlockModal");
@@ -2292,6 +2688,7 @@
 
         document.getElementById("applyCodeBtn").addEventListener("click", function () {
           if (!activeUnlockPack) return;
+          if (!guardPublicGateOrAdmin()) return;
           var code = document.getElementById("unlockCodeInput").value.trim().toUpperCase();
           if (activeUnlockPack.code && code === activeUnlockPack.code) {
             STATE.unlocked[activeUnlockPack.id] = true;
@@ -2343,11 +2740,11 @@
             { name: "Abhisar Godara (Creator)", acc: 94 },
             { name: "R. Sharma — SSC CHT", acc: 89 },
             { name: "P. Verma — Rajbhasha", acc: 86 },
-            { name: "You (" + STATE.deviceId + ")", acc: myAvg }
+            { name: "You (" + currentActorName() + ")", acc: myAvg }
           ].sort(function (a, b) { return b.acc - a.acc; });
           document.getElementById("leaderboardList").innerHTML = rows.map(function (r, idx) {
             return '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-              "<strong>#" + (idx + 1) + " · " + r.name + '</strong><span class="badge ok">' + r.acc + "%</span></div>";
+              "<strong>#" + (idx + 1) + " · " + escapeHtml(r.name) + '</strong><span class="badge ok">' + r.acc + "%</span></div>";
           }).join("");
         }
 
@@ -2365,14 +2762,14 @@
           document.getElementById("deskList").innerHTML = STATE.desk.length
             ? STATE.desk.map(function (d) {
                 return '<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;">' +
-                  '<div class="muted" style="font-size:11px;">' + d.at + "</div><div>" + d.msg + "</div></div>";
+                  '<div class="muted" style="font-size:11px;">' + d.at + "</div><div>" + escapeHtml(d.msg) + "</div></div>";
               }).join("")
             : '<p class="muted" style="font-size:13px;">No notes submitted yet.</p>';
         }
         document.getElementById("deskSubmitBtn").addEventListener("click", function () {
           var txt = document.getElementById("deskInput").value.trim();
           if (!txt) { toast("Write a message first."); return; }
-          STATE.desk.unshift({ at: new Date().toLocaleString(), msg: txt });
+          STATE.desk.unshift({ at: new Date().toLocaleString(), msg: "[" + currentActorName() + "] " + txt });
           saveState();
           document.getElementById("deskInput").value = "";
           renderDesk();
@@ -2380,10 +2777,10 @@
         });
 
         function renderShare() {
-          var url = STATE.cfg.url || "https://bhashaiq.app";
+          var url = STATE.cfg.url || "https://godaraabhisar-arch.github.io/BhashaIQ-/";
           document.getElementById("shareUrlBox").value = url;
           document.getElementById("whatsappShareLink").href =
-            "https://wa.me/?text=" + encodeURIComponent("Practice SSC CHT Administrative Glossary, Spelling Errors, Bilingual Phrases & Admin Vocab A–Z offline with BhashaIQ (22,200 unique items): " + url);
+            "https://wa.me/?text=" + encodeURIComponent("Practice SSC CHT Administrative Glossary, Spelling Errors, Bilingual Phrases & Admin Vocab A–Z offline with BhashaIQ: " + url);
         }
         document.getElementById("copyShareBtn").addEventListener("click", function () {
           copyTextSafe(document.getElementById("shareUrlBox").value, "Share link copied.");
@@ -2416,6 +2813,47 @@
         });
 
         /* Admin Panel (PIN: 1999) */
+        function renderAdminTelemetry() {
+          var c = getVoteCounts();
+          document.getElementById("adminTelemetrySummary").innerHTML =
+            '<div class="stat-card"><div class="stat-val">' + STATE.visitorLog.length + '</div><div class="stat-lbl">Unique Visits</div></div>' +
+            '<div class="stat-card"><div class="stat-val">' + c.yes + '</div><div class="stat-lbl">Yes Votes</div></div>' +
+            '<div class="stat-card"><div class="stat-val">' + c.no + '</div><div class="stat-lbl">No Votes</div></div>';
+
+          var rows = [];
+          ["glossary", "spelling", "phrases", "admin_az"].forEach(function (tr) {
+            (STATE.reviews[tr] || []).forEach(function (r) {
+              rows.push({
+                user: r.name || "Aspirant",
+                track: tr,
+                vote: (r.vote || "yes").toUpperCase(),
+                suggestion: r.text || "—",
+                at: r.at || ""
+              });
+            });
+          });
+
+          if (!rows.length && STATE.visitorLog.length) {
+            rows = STATE.visitorLog.map(function (v) {
+              return {
+                user: v.user,
+                track: v.lastTrack || "catalog",
+                vote: v.vote ? v.vote.toUpperCase() : "VISIT ONLY",
+                suggestion: v.suggestion || "—",
+                at: v.lastSeen || ""
+              };
+            });
+          }
+
+          document.getElementById("adminFeedbackTable").innerHTML = rows.length
+            ? rows.map(function (r) {
+                return '<div style="padding:6px 0;border-bottom:1px solid var(--line);">' +
+                  '<div class="row between"><strong>' + escapeHtml(r.user) + " · " + escapeHtml(r.track) + "</strong><span class=\"badge\">" + escapeHtml(r.vote) + "</span></div>" +
+                  '<div style="margin-top:2px;">' + escapeHtml(r.suggestion) + '</div><div class="muted" style="font-size:10px;">' + escapeHtml(r.at) + "</div></div>";
+              }).join("")
+            : '<div class="muted">No student reviews or visitor records yet.</div>';
+        }
+
         document.getElementById("adminOpenBtn").addEventListener("click", function () {
           document.getElementById("adminLockView").style.display = "block";
           document.getElementById("adminContentView").style.display = "none";
@@ -2429,9 +2867,13 @@
           document.getElementById("adminLockView").style.display = "none";
           document.getElementById("adminContentView").style.display = "block";
           document.getElementById("adminAllAccessToggle").checked = !!STATE.adminAllAccess;
+          document.getElementById("gateOverrideToggle").checked = !!STATE.gateOverride;
+          document.getElementById("cfgMinYes").value = STATE.cfg.minYes || 100;
+          document.getElementById("cfgMaxNo").value = STATE.cfg.maxNo !== undefined ? STATE.cfg.maxNo : 5;
           document.getElementById("cfgUpi").value = STATE.cfg.upi;
           document.getElementById("cfgWa").value = STATE.cfg.wa;
           document.getElementById("cfgUrl").value = STATE.cfg.url;
+          renderAdminTelemetry();
           document.getElementById("adminQuickLaunch").innerHTML = PACKS.map(function (p) {
             return '<button class="btn outline sm" data-ql="' + p.id + '" type="button">' + p.short + "</button>";
           }).join("");
@@ -2448,12 +2890,36 @@
           renderCatalog();
           toast(STATE.adminAllAccess ? "Admin All-Access ON" : "Admin All-Access OFF");
         });
+        document.getElementById("gateOverrideToggle").addEventListener("change", function () {
+          STATE.gateOverride = !!this.checked;
+          saveState();
+          renderCatalog();
+          toast(STATE.gateOverride ? "Launch Gate Override ON" : "Launch Gate Override OFF");
+        });
         document.getElementById("saveAdminCfgBtn").addEventListener("click", function () {
+          STATE.cfg.minYes = Math.max(1, parseInt(document.getElementById("cfgMinYes").value, 10) || 100);
+          STATE.cfg.maxNo = Math.max(0, parseInt(document.getElementById("cfgMaxNo").value, 10) || 0);
           STATE.cfg.upi = document.getElementById("cfgUpi").value.trim() || "abhisargodara@upi";
           STATE.cfg.wa = document.getElementById("cfgWa").value.trim() || "919999999999";
-          STATE.cfg.url = document.getElementById("cfgUrl").value.trim() || "https://bhashaiq.app";
+          STATE.cfg.url = document.getElementById("cfgUrl").value.trim() || "https://godaraabhisar-arch.github.io/BhashaIQ-/";
           saveState();
+          renderCatalog();
           toast("Admin settings saved.");
+        });
+        document.getElementById("exportTelemetryBtn").addEventListener("click", function () {
+          try {
+            var payload = {
+              counts: getVoteCounts(),
+              gateCleared: isLaunchGateCleared(),
+              visitors: STATE.visitorLog,
+              reviews: STATE.reviews
+            };
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "bhashaiq_telemetry_" + STATE.deviceId + ".json";
+            a.click();
+          } catch (e) { toast("Telemetry export failed."); }
         });
 
         /* Reset Performance Modal */
@@ -2488,4 +2954,3 @@
   </script>
 </body>
 </html>
-
