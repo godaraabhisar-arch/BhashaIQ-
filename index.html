@@ -695,6 +695,17 @@
   </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
+<script>
+function biqHasAccess(packId) {
+  try {
+    const state = JSON.parse(localStorage.getItem("biq_unlocked") || "{}");
+    if (state.unlockAll === true) return true;
+    return Array.isArray(state.packs) && state.packs.includes(packId);
+  } catch {
+    return false;
+  }
+}
+</script>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
