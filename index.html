@@ -940,11 +940,13 @@
           return null;
         }
         function isUnlocked(id) {
-          var p = getPack(id);
-          if (!p) return false;
-          if (p.price === 0) return true;
-          return !!STATE.adminAllAccess || !!STATE.unlocked.all_in_one || !!STATE.unlocked[id];
-        }
+  if (typeof biqHasAccess === "function" && biqHasAccess(id)) return true;
+  var p = getPack(id);
+  if (!p) return false;
+  if (p.price === 0) return true;
+  return !!STATE.adminAllAccess || !!STATE.unlocked.all_in_one || !!STATE.unlocked[id];
+}
+
 
         var BANKS = {}, globalUsed = new Set();
 
